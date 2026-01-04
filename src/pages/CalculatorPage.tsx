@@ -52,7 +52,8 @@ export default function CalculatorPage() {
   useEffect(() => {
     const settings = getSettings();
     if (!settings.profile || !settings.state) {
-      navigate('/');
+      // Redirect to home if profile/state not set
+      navigate('/home');
       return;
     }
     setProfile(settings.profile);

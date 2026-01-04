@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { NIGERIAN_STATES } from '@/types/tax';
+import { getSettings, saveUserState } from '@/utils/storage';
 
 export default function SettingsPage() {
   const navigate = useNavigate();
@@ -21,19 +22,19 @@ export default function SettingsPage() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
 
   useEffect(() => {
-    // Load settings from localStorage
-    const savedState = localStorage.getItem('user_state');
+    // Load settings from storage utility
+    const settings = getSettings();
     const savedAnimations = localStorage.getItem('animations_enabled');
     const savedTheme = localStorage.getItem('theme');
 
-    if (savedState) setSelectedState(savedState);
+    if (settings.state) setSelectedState(settings.state);
     if (savedAnimations) setAnimationsEnabled(savedAnimations === 'true');
     if (savedTheme) setTheme(savedTheme as 'light' | 'dark');
   }, []);
 
   const handleStateChange = (state: string) => {
     setSelectedState(state);
-    localStorage.setItem('user_state', state);
+    saveUserState(state as any);
   };
 
   const handleAnimationsToggle = () => {

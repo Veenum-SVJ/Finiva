@@ -11,8 +11,9 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Briefcase, User, Building2, Building } from 'lucide-react';
-import type { UserProfile } from '@/types/tax';
+import type { UserProfile, NigerianState } from '@/types/tax';
 import { NIGERIAN_STATES } from '@/types/tax';
+import { saveUserProfile, saveUserState } from '@/utils/storage';
 
 const profiles: Array<{ value: UserProfile; label: string; icon: typeof User; description: string }> = [
   {
@@ -45,7 +46,7 @@ export default function OnboardingFlow() {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [selectedProfile, setSelectedProfile] = useState<UserProfile | ''>('');
-  const [selectedState, setSelectedState] = useState('');
+  const [selectedState, setSelectedState] = useState<NigerianState | ''>('');
 
   const handleProfileSelect = (profile: UserProfile) => {
     setSelectedProfile(profile);
@@ -57,16 +58,17 @@ export default function OnboardingFlow() {
 
   const handleContinueFromStep2 = () => {
     if (selectedProfile) {
-      // Save profile to localStorage
-      localStorage.setItem('user_profile', selectedProfile);
+      // Save profile using storage utility
+      saveUserProfile(selectedProfile);
       setStep(3);
     }
   };
 
   const handleComplete = () => {
     if (selectedState) {
-      // Save state and mark onboarding as complete
-      localStorage.setItem('user_state', selectedState);
+      // Save state using storage utility
+      saveUserState(selectedState);
+      // Mark onboarding as complete
       localStorage.setItem('onboarding_completed', 'true');
       navigate('/home');
     }
@@ -189,7 +191,10 @@ export default function OnboardingFlow() {
                 transition={{ duration: 0.4, delay: 0.2 }}
                 className="max-w-md mx-auto"
               >
-                <Select value={selectedState} onValueChange={setSelectedState}>
+                <Select 
+                  value={selectedState} 
+                  onValueChange={(value) => setSelectedState(value as NigerianState)}
+                >
                   <SelectTrigger className="w-full h-12">
                     <SelectValue placeholder="Select your state" />
                   </SelectTrigger>
