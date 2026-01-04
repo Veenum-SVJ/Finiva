@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -11,6 +12,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import { CountUp } from '@/components/ui/count-up';
 import {
   calculatePIT,
   calculateCIT,
@@ -187,17 +189,23 @@ export default function ResultsPage() {
         </div>
 
         {/* Total Tax Summary */}
-        <Card className="mb-8 border-primary">
-          <CardHeader>
-            <CardTitle className="text-2xl">Total Tax Liability</CardTitle>
-            <CardDescription>Your total tax obligation for the year</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="text-4xl font-bold text-primary">
-              {formatNaira(result.totalTaxLiability)}
-            </div>
-          </CardContent>
-        </Card>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+        >
+          <Card className="mb-8 border-primary">
+            <CardHeader>
+              <CardTitle className="text-2xl">Total Tax Liability</CardTitle>
+              <CardDescription>Your total tax obligation for the year</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="text-4xl font-bold text-primary">
+                ₦<CountUp value={result.totalTaxLiability} duration={2} decimals={2} />
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
 
         {/* Personal Income Tax */}
         {result.pit && (

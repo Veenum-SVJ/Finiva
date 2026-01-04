@@ -31,7 +31,17 @@ A comprehensive tax calculation application for Nigerian citizens and businesses
 - **History**: View and manage past calculations (stored locally with encryption)
 - **Education**: Learn about Nigerian tax system and 2025 reforms
 - **Reminders**: Important filing deadlines and dates
+- **Settings**: Theme toggle, animations control, state selection
 - **Legal References**: Tax law sources from Nigeria Tax Act 2025
+
+### ✨ App Flow & Animations
+- **Splash Screen**: Smooth logo fade-in animation on app launch
+- **Onboarding**: 3-step guided setup with profile and state selection
+- **Home Screen**: 4-button menu with scale animations
+- **Calculation Flow**: Progressive disclosure with smooth transitions
+- **Results**: Count-up animation for total tax display
+- **History**: Slide-in animations for calculation cards
+- **Settings**: Theme switching and animation preferences
 
 ## 2025 Tax Reforms
 
@@ -49,6 +59,7 @@ A comprehensive tax calculation application for Nigerian citizens and businesses
 - **React 18** with TypeScript
 - **Tailwind CSS** for styling
 - **shadcn/ui** components
+- **Framer Motion** for animations
 - **React Router** for navigation
 - **Local Storage** for data persistence (encrypted)
 
@@ -73,39 +84,75 @@ pnpm build
 pnpm lint
 ```
 
+## App Flow
+
+### First Launch
+1. **Splash Screen** (2 seconds)
+   - Logo fade-in animation
+   - Automatic navigation to onboarding or home
+
+2. **Onboarding** (First-time users only)
+   - **Step 1**: Welcome message with continue button
+   - **Step 2**: Profile selection with animated cards
+   - **Step 3**: State selection with dropdown
+   - Progress indicator at bottom
+
+3. **Home Screen**
+   - 4 main menu buttons with hover/tap animations:
+     - Start Calculation
+     - View Past Results
+     - Tax Education
+     - Settings
+
+### Calculation Flow
+1. Select profile and state (if not set)
+2. Enter income/business information
+3. Add reliefs and deductions
+4. Review inputs
+5. View animated results with count-up effect
+
+### Results Display
+- Total tax with count-up animation
+- Expandable cards for each tax type
+- Tax band breakdowns
+- Applied reliefs
+- Tax planning tips
+- Legal references
+
 ## Usage Guide
 
-### 1. Select Your Profile
-Choose the profile that best describes your tax situation:
-- Employee
-- Self-Employed
-- Small Business
-- Corporation
+### 1. First Time Setup
+On first launch, complete the 3-step onboarding:
+- Read welcome message
+- Select your taxpayer profile
+- Choose your state of residence
 
-### 2. Select Your State
-Choose your state of residence for state-specific tax information.
+### 2. Start Calculation
+From home screen, tap "Start Calculation":
+- Enter your financial information
+- Add applicable reliefs
+- Review and calculate
 
-### 3. Enter Your Information
-Fill in the relevant fields based on your profile:
-- **Employees**: Salary, allowances, bonuses, deductions (pension 8%, NHF 2.5%, NHIS, rent)
-- **Self-Employed**: Revenue, expenses, deductions
-- **Businesses**: Revenue, costs, expenses, total assets, VAT
-- **Corporations**: All business fields plus global group information
+### 3. View Results
+Results page shows:
+- **Total tax** with animated count-up
+- **Monthly PAYE** and net pay (for employees)
+- **Tax band** calculations
+- **Applied reliefs** with rent cap notification
+- **Tax planning tips**
+- **Legal references** from Nigeria Tax Act 2025
 
-### 4. View Results
-Get a detailed breakdown of your tax liability including:
-- Total tax owed
-- Tax by type (PIT, CIT, VAT, WHT, CGT)
-- Monthly PAYE and net pay (for employees)
-- Tax band calculations
-- Applied reliefs with rent cap notification
-- Tax planning tips
-- Legal references from Nigeria Tax Act 2025
+### 4. Manage History
+- View past calculations with slide-in animations
+- Tap any card to view full details
+- Delete individual calculations
+- Clear all history
 
-### 5. Save and Review
-- Save calculations to history
-- Review past calculations
-- Compare different scenarios
+### 5. Customize Settings
+- Change state selection
+- Toggle light/dark theme
+- Enable/disable animations
+- Reset onboarding tutorial
 
 ## Tax Rules (2025 Tax Act)
 

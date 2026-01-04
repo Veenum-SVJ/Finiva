@@ -1,9 +1,13 @@
+import SplashScreen from './pages/SplashScreen';
+import OnboardingFlow from './pages/OnboardingFlow';
+import HomeScreen from './pages/HomeScreen';
 import HomePage from './pages/HomePage';
 import CalculatorPage from './pages/CalculatorPage';
 import ResultsPage from './pages/ResultsPage';
 import HistoryPage from './pages/HistoryPage';
 import EducationPage from './pages/EducationPage';
 import RemindersPage from './pages/RemindersPage';
+import SettingsPage from './pages/SettingsPage';
 import type { ReactNode } from 'react';
 
 interface RouteConfig {
@@ -15,10 +19,28 @@ interface RouteConfig {
 
 const routes: RouteConfig[] = [
   {
-    name: 'Home',
+    name: 'Splash',
     path: '/',
+    element: <SplashScreen />,
+    visible: false,
+  },
+  {
+    name: 'Onboarding',
+    path: '/onboarding',
+    element: <OnboardingFlow />,
+    visible: false,
+  },
+  {
+    name: 'Home',
+    path: '/home',
+    element: <HomeScreen />,
+    visible: false,
+  },
+  {
+    name: 'Start',
+    path: '/start',
     element: <HomePage />,
-    visible: true,
+    visible: false,
   },
   {
     name: 'Calculator',
@@ -36,19 +58,25 @@ const routes: RouteConfig[] = [
     name: 'History',
     path: '/history',
     element: <HistoryPage />,
-    visible: true,
+    visible: false,
   },
   {
     name: 'Education',
     path: '/education',
     element: <EducationPage />,
-    visible: true,
+    visible: false,
   },
   {
     name: 'Reminders',
     path: '/reminders',
     element: <RemindersPage />,
-    visible: true,
+    visible: false,
+  },
+  {
+    name: 'Settings',
+    path: '/settings',
+    element: <SettingsPage />,
+    visible: false,
   },
 ];
 

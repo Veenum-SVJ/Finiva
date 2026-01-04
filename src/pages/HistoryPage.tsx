@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -97,37 +98,43 @@ export default function HistoryPage() {
           </Card>
         ) : (
           <div className="space-y-4">
-            {history.map((item) => (
-              <Card key={item.id} className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <CardTitle className="flex items-center gap-2">
-                        <Badge variant="outline" className="capitalize">
-                          {item.result.profile}
-                        </Badge>
-                        <span className="text-muted-foreground text-sm font-normal">
-                          {item.result.state}
-                        </span>
-                      </CardTitle>
-                      <CardDescription className="mt-2">
-                        Calculated on {new Date(item.timestamp).toLocaleDateString('en-NG', {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric',
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })}
-                      </CardDescription>
+            {history.map((item, index) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.1 }}
+              >
+                <Card className="hover:shadow-lg transition-shadow">
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <CardTitle className="flex items-center gap-2">
+                          <Badge variant="outline" className="capitalize">
+                            {item.result.profile}
+                          </Badge>
+                          <span className="text-muted-foreground text-sm font-normal">
+                            {item.result.state}
+                          </span>
+                        </CardTitle>
+                        <CardDescription className="mt-2">
+                          Calculated on {new Date(item.timestamp).toLocaleDateString('en-NG', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </CardDescription>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm text-muted-foreground">Total Tax</p>
+                        <p className="text-2xl font-bold text-primary">
+                          {formatNaira(item.result.totalTaxLiability)}
+                        </p>
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <p className="text-sm text-muted-foreground">Total Tax</p>
-                      <p className="text-2xl font-bold text-primary">
-                        {formatNaira(item.result.totalTaxLiability)}
-                      </p>
-                    </div>
-                  </div>
-                </CardHeader>
+                  </CardHeader>
                 <CardContent>
                   <div className="flex gap-2">
                     <Button variant="outline" onClick={() => handleView(item)}>
@@ -158,6 +165,7 @@ export default function HistoryPage() {
                   </div>
                 </CardContent>
               </Card>
+            </motion.div>
             ))}
           </div>
         )}
