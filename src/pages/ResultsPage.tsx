@@ -221,8 +221,16 @@ export default function ResultsPage() {
                   <p className="text-lg font-semibold">{formatNaira(result.pit.taxableIncome)}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Total Tax</p>
+                  <p className="text-sm text-muted-foreground">Annual Tax</p>
                   <p className="text-lg font-semibold text-primary">{formatNaira(result.pit.totalTax)}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Monthly PAYE</p>
+                  <p className="text-lg font-semibold text-primary">{formatNaira(result.pit.monthlyTax)}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Monthly Net Pay</p>
+                  <p className="text-lg font-semibold">{formatNaira(result.pit.monthlyNetPay)}</p>
                 </div>
               </div>
 
@@ -268,12 +276,35 @@ export default function ResultsPage() {
                   )}
                   {result.pit.reliefs.rent > 0 && (
                     <div className="p-3 bg-muted rounded-lg">
-                      <p className="text-sm text-muted-foreground">Rent Relief</p>
+                      <p className="text-sm text-muted-foreground">
+                        Rent Relief {result.pit.reliefs.rentCapped && '(Capped)'}
+                      </p>
                       <p className="font-semibold">{formatNaira(result.pit.reliefs.rent)}</p>
+                      {result.pit.reliefs.rentCapped && (
+                        <p className="text-xs text-muted-foreground mt-1">
+                          Capped at ₦500,000 (2025 Tax Act)
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>
               </div>
+
+              {result.pit.taxPlanningTips && result.pit.taxPlanningTips.length > 0 && (
+                <>
+                  <Separator />
+                  <div>
+                    <h4 className="font-semibold mb-3">💡 Tax Planning Tips</h4>
+                    <div className="space-y-2">
+                      {result.pit.taxPlanningTips.map((tip, index) => (
+                        <Alert key={index}>
+                          <AlertDescription>{tip}</AlertDescription>
+                        </Alert>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
 
               <Accordion type="single" collapsible>
                 <AccordionItem value="legal">
@@ -314,14 +345,24 @@ export default function ResultsPage() {
           <Card className="mb-6">
             <CardHeader>
               <CardTitle>Corporate Income Tax (CIT)</CardTitle>
-              <CardDescription>Breakdown of your corporate tax liability</CardDescription>
+              <CardDescription>Breakdown of your corporate tax liability (2025 Tax Act)</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              {result.cit.isSmallBusiness && (
+              {result.cit.qualifiesForExemption && (
                 <Alert>
                   <AlertDescription>
-                    Your business qualifies for small business exemption (turnover below ₦25 million).
-                    No corporate tax is due.
+                    <strong>✓ Small Business Exemption Applies</strong><br />
+                    Your business qualifies for full exemption from CIT, CGT, and Development Levy under the 2025 Tax Act 
+                    (revenue below ₦50-100M AND assets below ₦250M).
+                  </AlertDescription>
+                </Alert>
+              )}
+
+              {!result.cit.qualifiesForExemption && result.cit.isSmallBusiness && (
+                <Alert>
+                  <AlertDescription>
+                    <strong>Note:</strong> Your revenue is below ₦50M, but you may not qualify for full exemption 
+                    if your total assets exceed ₦250M. Both conditions must be met.
                   </AlertDescription>
                 </Alert>
               )}
@@ -347,11 +388,33 @@ export default function ResultsPage() {
                   <p className="text-sm text-muted-foreground">Development Levy (4%)</p>
                   <p className="text-lg font-semibold">{formatNaira(result.cit.developmentLevy)}</p>
                 </div>
-                <div>
+                {result.cit.globalMinimumTopUp && result.cit.globalMinimumTopUp > 0 && (
+                  <>
+                    <div>
+                      <p className="text-sm text-muted-foreground">Global Minimum Tax (15%)</p>
+                      <p className="text-lg font-semibold">{formatNaira(result.cit.globalMinimumTax || 0)}</p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-muted-foreground">Top-Up Tax</p>
+                      <p className="text-lg font-semibold text-destructive">{formatNaira(result.cit.globalMinimumTopUp)}</p>
+                    </div>
+                  </>
+                )}
+                <div className="col-span-2">
                   <p className="text-sm text-muted-foreground">Total CIT</p>
-                  <p className="text-lg font-semibold text-primary">{formatNaira(result.cit.totalTax)}</p>
+                  <p className="text-2xl font-bold text-primary">{formatNaira(result.cit.totalTax)}</p>
                 </div>
               </div>
+
+              {result.cit.globalMinimumTopUp && result.cit.globalMinimumTopUp > 0 && (
+                <Alert>
+                  <AlertDescription>
+                    <strong>Global Minimum Tax Applied:</strong> As part of a multinational group, 
+                    your effective tax rate was below 15%. A top-up tax of {formatNaira(result.cit.globalMinimumTopUp)} 
+                    has been applied to meet the global minimum standard.
+                  </AlertDescription>
+                </Alert>
+              )}
 
               <Accordion type="single" collapsible>
                 <AccordionItem value="legal">

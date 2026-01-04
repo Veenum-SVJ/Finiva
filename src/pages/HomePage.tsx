@@ -65,8 +65,11 @@ export default function HomePage() {
             Nigerian Tax Calculator
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Calculate your tax obligations accurately with 2026 Nigerian tax rules.
+            Calculate your tax obligations accurately with the Nigeria Tax Act 2025 rules.
             Get detailed breakdowns for personal income tax, corporate tax, VAT, and more.
+          </p>
+          <p className="text-sm text-muted-foreground mt-2">
+            Updated for the 2025 tax reforms administered by the Nigeria Revenue Service (NRS)
           </p>
         </div>
 

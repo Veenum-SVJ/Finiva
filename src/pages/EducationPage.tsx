@@ -21,9 +21,66 @@ export default function EducationPage() {
             <h1 className="text-3xl font-bold text-foreground">Tax Education</h1>
           </div>
           <p className="text-muted-foreground">
-            Learn about the Nigerian tax system and understand your obligations
+            Learn about the Nigerian tax system and understand your obligations under the Nigeria Tax Act 2025
           </p>
         </div>
+
+        {/* Personal Income Tax */}
+        <Card className="mb-6">
+          <CardHeader>
+            <CardTitle>2025 Tax Reforms</CardTitle>
+            <CardDescription>Key changes under the Nigeria Tax Act 2025</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Accordion type="single" collapsible>
+              <AccordionItem value="overview">
+                <AccordionTrigger>What Changed in 2025?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground space-y-3">
+                  <p>
+                    Nigeria overhauled its tax system in 2025 with the Nigeria Tax Act 2025, 
+                    replacing multiple older laws and simplifying the tax structure.
+                  </p>
+                  <p><strong>Key Changes:</strong></p>
+                  <ul className="list-disc pl-6 space-y-1">
+                    <li>Small business exemption threshold raised to ₦50-100M revenue + ₦250M assets</li>
+                    <li>Rent relief capped at ₦500,000 maximum</li>
+                    <li>Old minimum tax abolished</li>
+                    <li>Full VAT input credit on both goods and services</li>
+                    <li>15% global minimum tax for large multinational groups</li>
+                    <li>Mandatory e-filing and e-invoicing introduced</li>
+                    <li>Ombudsman system for taxpayer support</li>
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="nrs">
+                <AccordionTrigger>Nigeria Revenue Service (NRS)</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground space-y-3">
+                  <p>
+                    The Federal Inland Revenue Service (FIRS) has been renamed to the Nigeria Revenue Service (NRS) 
+                    under the Nigeria Revenue Service Act 2025.
+                  </p>
+                  <p>
+                    The NRS administers federal taxes including CIT, VAT, WHT, and CGT, 
+                    while states continue to administer personal income taxes.
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="digital">
+                <AccordionTrigger>Digital Tax Tools</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground space-y-3">
+                  <p>The 2025 reforms introduce modern digital tools:</p>
+                  <ul className="list-disc pl-6 space-y-1">
+                    <li><strong>E-Filing:</strong> Mandatory electronic filing for all tax returns</li>
+                    <li><strong>E-Invoicing:</strong> Digital invoicing system for VAT compliance</li>
+                    <li><strong>Ombudsman:</strong> Independent system for dispute resolution and taxpayer support</li>
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </CardContent>
+        </Card>
 
         {/* Personal Income Tax */}
         <Card className="mb-6">
@@ -120,11 +177,23 @@ export default function EducationPage() {
               </AccordionItem>
 
               <AccordionItem value="small-business">
-                <AccordionTrigger>Small Business Exemption</AccordionTrigger>
+                <AccordionTrigger>Small Business Exemption (2025 Reforms)</AccordionTrigger>
                 <AccordionContent className="text-muted-foreground space-y-3">
                   <p>
-                    Businesses with annual turnover below ₦25 million are exempt from corporate income tax 
-                    under the 2026 reforms. This exemption aims to support small businesses and encourage growth.
+                    Under the 2025 reforms, small businesses with annual turnover below ₦50-100 million 
+                    AND total assets below ₦250 million are fully exempt from:
+                  </p>
+                  <ul className="list-disc pl-6 space-y-1">
+                    <li>Corporate Income Tax (CIT)</li>
+                    <li>Capital Gains Tax (CGT)</li>
+                    <li>4% Development Levy</li>
+                  </ul>
+                  <p>
+                    <strong>Important:</strong> Both conditions must be met. If either revenue exceeds ₦50-100M 
+                    OR assets exceed ₦250M, the exemption does not apply.
+                  </p>
+                  <p>
+                    The old minimum tax requirement has been abolished, simplifying compliance for all businesses.
                   </p>
                 </AccordionContent>
               </AccordionItem>

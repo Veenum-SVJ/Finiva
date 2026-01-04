@@ -43,6 +43,9 @@ export interface BusinessInput {
   debtInterest: number;
   vatCollected: number;
   vatPaid: number;
+  totalAssets?: number; // For small business exemption check
+  isGlobalGroup?: boolean; // For global minimum tax
+  globalRevenue?: number; // For global minimum tax
 }
 
 // WHT payment types
@@ -86,12 +89,16 @@ export interface PITResult {
   taxableIncome: number;
   taxBands: TaxBand[];
   totalTax: number;
+  monthlyTax: number; // For PAYE
+  monthlyNetPay: number; // For employees
   reliefs: {
     pension: number;
     nhf: number;
     nhis: number;
     rent: number;
+    rentCapped: boolean; // If rent relief was capped at ₦500k
   };
+  taxPlanningTips: string[]; // Suggestions to reduce tax
 }
 
 // Corporate Income Tax calculation result
@@ -103,6 +110,9 @@ export interface CITResult {
   developmentLevy: number;
   totalTax: number;
   isSmallBusiness: boolean;
+  qualifiesForExemption: boolean;
+  globalMinimumTax?: number;
+  globalMinimumTopUp?: number;
 }
 
 // VAT calculation result

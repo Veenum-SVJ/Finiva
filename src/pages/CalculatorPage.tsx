@@ -36,6 +36,9 @@ export default function CalculatorPage() {
   const [debtInterest, setDebtInterest] = useState('');
   const [vatCollected, setVatCollected] = useState('');
   const [vatPaid, setVatPaid] = useState('');
+  const [totalAssets, setTotalAssets] = useState('');
+  const [isGlobalGroup, setIsGlobalGroup] = useState(false);
+  const [globalRevenue, setGlobalRevenue] = useState('');
 
   // WHT fields
   const [whtEntries, setWhtEntries] = useState<WHTInput[]>([]);
@@ -105,6 +108,9 @@ export default function CalculatorPage() {
         debtInterest: Number.parseFloat(debtInterest) || 0,
         vatCollected: Number.parseFloat(vatCollected) || 0,
         vatPaid: Number.parseFloat(vatPaid) || 0,
+        totalAssets: Number.parseFloat(totalAssets) || 0,
+        isGlobalGroup: isGlobalGroup,
+        globalRevenue: Number.parseFloat(globalRevenue) || 0,
       };
     }
 
@@ -306,9 +312,16 @@ export default function CalculatorPage() {
           <Card className="mb-6">
             <CardHeader>
               <CardTitle>Business Financials</CardTitle>
-              <CardDescription>Enter your company's financial information</CardDescription>
+              <CardDescription>Enter your company's financial information (2025 Tax Act)</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+              <Alert>
+                <AlertDescription>
+                  <strong>Small Business Exemption:</strong> If your revenue is below ₦50-100M AND total assets are below ₦250M, 
+                  you qualify for exemption from CIT, CGT, and Development Levy under the 2025 reforms.
+                </AlertDescription>
+              </Alert>
+              
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="totalRevenue">Total Revenue (₦)</Label>
@@ -319,6 +332,17 @@ export default function CalculatorPage() {
                     onChange={(e) => setTotalRevenue(e.target.value)}
                     placeholder="0.00"
                   />
+                </div>
+                <div>
+                  <Label htmlFor="totalAssets">Total Assets (₦)</Label>
+                  <Input
+                    id="totalAssets"
+                    type="number"
+                    value={totalAssets}
+                    onChange={(e) => setTotalAssets(e.target.value)}
+                    placeholder="0.00"
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">Required for small business exemption check</p>
                 </div>
                 <div>
                   <Label htmlFor="costOfSales">Cost of Sales (₦)</Label>
@@ -391,6 +415,39 @@ export default function CalculatorPage() {
                   />
                 </div>
               </div>
+
+              {profile === 'corporation' && (
+                <>
+                  <Separator />
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        id="isGlobalGroup"
+                        checked={isGlobalGroup}
+                        onChange={(e) => setIsGlobalGroup(e.target.checked)}
+                        className="w-4 h-4"
+                      />
+                      <Label htmlFor="isGlobalGroup">Part of multinational group (for 15% global minimum tax)</Label>
+                    </div>
+                    {isGlobalGroup && (
+                      <div>
+                        <Label htmlFor="globalRevenue">Global Group Revenue (₦)</Label>
+                        <Input
+                          id="globalRevenue"
+                          type="number"
+                          value={globalRevenue}
+                          onChange={(e) => setGlobalRevenue(e.target.value)}
+                          placeholder="0.00"
+                        />
+                        <p className="text-xs text-muted-foreground mt-1">
+                          If effective tax rate is below 15%, a top-up tax will apply
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
             </CardContent>
           </Card>
         )}

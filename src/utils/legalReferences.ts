@@ -1,50 +1,50 @@
 import type { LegalReference, FilingReminder } from '@/types/tax';
 
 /**
- * Legal references for Nigerian tax laws (2026)
+ * Legal references for Nigerian tax laws (2025 Tax Act)
  */
 export const LEGAL_REFERENCES: Record<string, LegalReference> = {
   // Personal Income Tax
   PIT_EXEMPTION: {
     title: 'First ₦800,000 Exemption',
     description:
-      'The first ₦800,000 of annual income is exempt from personal income tax under the 2026 tax reforms.',
-    source: 'Personal Income Tax Act (Amendment) 2026',
+      'The first ₦800,000 of annual income is exempt from personal income tax under the Nigeria Tax Act 2025.',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 3(1)',
   },
   PIT_BANDS: {
     title: 'Progressive Tax Bands',
     description:
       'Income above ₦800,000 is taxed progressively at rates of 15%, 18%, 21%, 23%, and 25% depending on income level.',
-    source: 'Personal Income Tax Act (Amendment) 2026',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 4',
   },
   PENSION_RELIEF: {
     title: 'Pension Contribution Relief',
     description:
-      'Contributions to approved pension schemes are deductible from gross income before tax calculation.',
-    source: 'Pension Reform Act 2014',
+      'Contributions to approved pension schemes (standard rate 8% of basic salary) are fully deductible from gross income before tax calculation.',
+    source: 'Pension Reform Act 2014 & Nigeria Tax Act 2025',
     section: 'Section 4(2)',
   },
   NHF_RELIEF: {
     title: 'National Housing Fund Relief',
     description:
-      'Contributions to the National Housing Fund (NHF) are tax-deductible.',
-    source: 'National Housing Fund Act',
+      'Contributions to the National Housing Fund (NHF) at 2.5% of basic salary are fully tax-deductible.',
+    source: 'National Housing Fund Act & Nigeria Tax Act 2025',
     section: 'Section 2',
   },
   NHIS_RELIEF: {
     title: 'Health Insurance Relief',
     description:
-      'Contributions to the National Health Insurance Scheme (NHIS) are deductible from taxable income.',
-    source: 'National Health Insurance Scheme Act',
+      'Contributions to the National Health Insurance Scheme (NHIS) are fully deductible from taxable income.',
+    source: 'National Health Insurance Scheme Act & Nigeria Tax Act 2025',
     section: 'Section 7',
   },
   RENT_RELIEF: {
-    title: 'Rent Relief',
+    title: 'Rent Relief with Cap',
     description:
-      '20% of annual rent paid is allowed as a relief against taxable income.',
-    source: 'Personal Income Tax Act',
+      '20% of annual rent paid is allowed as a relief against taxable income, capped at a maximum of ₦500,000 under the 2025 reforms.',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 33(1)(c)',
   },
 
@@ -52,29 +52,43 @@ export const LEGAL_REFERENCES: Record<string, LegalReference> = {
   CIT_RATE: {
     title: 'Corporate Tax Rate',
     description:
-      'Companies are taxed at 30% on their taxable profits.',
-    source: 'Companies Income Tax Act',
+      'Companies are taxed at 30% on their taxable profits under the Nigeria Tax Act 2025.',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 40',
   },
   DEVELOPMENT_LEVY: {
     title: 'Development Levy',
     description:
       'A 4% development levy is charged on taxable profits in addition to corporate income tax.',
-    source: 'Companies Income Tax Act (Amendment) 2026',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 40A',
   },
   SMALL_BUSINESS_EXEMPTION: {
-    title: 'Small Business Exemption',
+    title: 'Small Business Exemption (2025 Reforms)',
     description:
-      'Businesses with annual turnover below ₦25 million are exempt from corporate income tax.',
-    source: 'Companies Income Tax Act (Amendment) 2026',
+      'Businesses with annual turnover below ₦50-100 million AND total assets below ₦250 million are exempt from corporate income tax, capital gains tax, and development levy.',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 23A',
+  },
+  MINIMUM_TAX_REMOVED: {
+    title: 'Minimum Tax Abolished',
+    description:
+      'The old minimum tax requirement has been removed under the 2025 reforms, simplifying compliance for businesses.',
+    source: 'Nigeria Tax Act 2025',
+    section: 'Section 33',
+  },
+  GLOBAL_MINIMUM_TAX: {
+    title: 'Global Minimum Tax (15%)',
+    description:
+      'Large multinational groups are subject to a 15% global minimum tax. If the effective tax rate is below 15%, a top-up tax applies.',
+    source: 'Nigeria Tax Act 2025 & OECD Pillar Two',
+    section: 'Section 40B',
   },
   LOSS_CARRYFORWARD: {
     title: 'Loss Carry Forward',
     description:
       'Business losses can be carried forward indefinitely to offset future profits.',
-    source: 'Companies Income Tax Act',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 31',
   },
 
@@ -83,21 +97,21 @@ export const LEGAL_REFERENCES: Record<string, LegalReference> = {
     title: 'VAT Rate',
     description:
       'Value Added Tax is charged at 7.5% on taxable goods and services.',
-    source: 'Value Added Tax Act',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 4',
   },
   VAT_INPUT_CREDIT: {
-    title: 'Input VAT Credit',
+    title: 'Full Input VAT Credit',
     description:
-      'Businesses can claim full credit for VAT paid on inputs against VAT collected on outputs.',
-    source: 'Value Added Tax Act',
+      'Businesses can claim full credit for VAT paid on inputs (both goods and services) against VAT collected on outputs under the 2025 reforms.',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 10',
   },
   VAT_REFUND: {
     title: 'VAT Refund',
     description:
       'When input VAT exceeds output VAT, the excess is refundable to the taxpayer.',
-    source: 'Value Added Tax Act',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 11',
   },
 
@@ -106,21 +120,21 @@ export const LEGAL_REFERENCES: Record<string, LegalReference> = {
     title: 'WHT on Services',
     description:
       'Withholding tax at 5% applies to payments for professional, consultancy, technical, and management services.',
-    source: 'Companies Income Tax Act',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 69',
   },
   WHT_RENT: {
     title: 'WHT on Rent',
     description:
       'Withholding tax at 10% applies to rental payments.',
-    source: 'Companies Income Tax Act',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 69',
   },
   WHT_DIVIDEND: {
     title: 'WHT on Dividends',
     description:
       'Withholding tax at 10% applies to dividend payments.',
-    source: 'Companies Income Tax Act',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 80',
   },
 
@@ -128,16 +142,48 @@ export const LEGAL_REFERENCES: Record<string, LegalReference> = {
   CGT_RATE: {
     title: 'Capital Gains Tax Rate',
     description:
-      'Capital gains from disposal of assets are taxed at 30% under the 2026 reforms.',
-    source: 'Capital Gains Tax Act (Amendment) 2026',
+      'Capital gains from disposal of assets are taxed at 30% under the Nigeria Tax Act 2025.',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 2',
   },
   CGT_COMPUTATION: {
     title: 'CGT Computation',
     description:
       'Capital gain is computed as sale price minus purchase price and improvement costs.',
-    source: 'Capital Gains Tax Act',
+    source: 'Nigeria Tax Act 2025',
     section: 'Section 3',
+  },
+  CGT_EXEMPTION: {
+    title: 'CGT Exemption for Small Businesses',
+    description:
+      'Small businesses qualifying for the exemption (revenue < ₦50-100M, assets < ₦250M) pay no capital gains tax.',
+    source: 'Nigeria Tax Act 2025',
+    section: 'Section 23A',
+  },
+
+  // Stamp Duty
+  STAMP_DUTY: {
+    title: 'Stamp Duty on Contracts',
+    description:
+      'Standard stamp duty of ₦1,000 applies to contracts and agreements.',
+    source: 'Nigeria Tax Act 2025',
+    section: 'Section 89',
+  },
+
+  // Administration
+  NRS_ESTABLISHMENT: {
+    title: 'Nigeria Revenue Service (NRS)',
+    description:
+      'The Federal Inland Revenue Service (FIRS) has been renamed to Nigeria Revenue Service (NRS) under the Nigeria Revenue Service Act 2025.',
+    source: 'Nigeria Revenue Service Act 2025',
+    section: 'Section 1',
+  },
+  E_FILING: {
+    title: 'Digital Tax Tools',
+    description:
+      'The 2025 reforms introduce mandatory e-filing, e-invoicing, and an Ombudsman system for taxpayer support and dispute resolution.',
+    source: 'Nigeria Tax Act 2025',
+    section: 'Section 95',
   },
 };
 
