@@ -7,14 +7,25 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { getSettings } from '@/utils/storage';
-import { WHT_PAYMENT_TYPES, type UserProfile, type WHTInput } from '@/types/tax';
+import { getSettings, saveUserProfile, saveUserState } from '@/utils/storage';
+import { WHT_PAYMENT_TYPES, NIGERIAN_STATES, type UserProfile, type NigerianState, type WHTInput } from '@/types/tax';
 import { ArrowLeft, Plus, Trash2, AlertCircle } from 'lucide-react';
 
 export default function CalculatorPage() {
   const navigate = useNavigate();
   const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [state, setState] = useState<string | null>(null);
+  const [state, setState] = useState<NigerianState | null>(null);
+
+  // Handlers for profile and state changes
+  const handleProfileChange = (newProfile: UserProfile) => {
+    setProfile(newProfile);
+    saveUserProfile(newProfile);
+  };
+
+  const handleStateChange = (newState: NigerianState) => {
+    setState(newState);
+    saveUserState(newState);
+  };
 
   // Employee/Self-employed fields
   const [annualSalary, setAnnualSalary] = useState('');
@@ -51,14 +62,10 @@ export default function CalculatorPage() {
 
   useEffect(() => {
     const settings = getSettings();
-    if (!settings.profile || !settings.state) {
-      // Redirect to home if profile/state not set
-      navigate('/home');
-      return;
-    }
-    setProfile(settings.profile);
-    setState(settings.state);
-  }, [navigate]);
+    // Load profile and state if available, but don't redirect
+    if (settings.profile) setProfile(settings.profile);
+    if (settings.state) setState(settings.state);
+  }, []);
 
   const addWHTEntry = () => {
     setWhtEntries([...whtEntries, { paymentType: '', amount: 0 }]);
@@ -130,14 +137,10 @@ export default function CalculatorPage() {
     navigate('/results', { state: data });
   };
 
-  if (!profile) {
-    return null;
-  }
-
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 max-w-4xl">
-        <Button variant="ghost" onClick={() => navigate('/')} className="mb-6">
+        <Button variant="ghost" onClick={() => navigate('/home')} className="mb-6">
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Home
         </Button>
@@ -145,10 +148,64 @@ export default function CalculatorPage() {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-foreground mb-2">Tax Calculator</h1>
           <p className="text-muted-foreground">
-            Profile: <span className="font-semibold text-foreground">{profile}</span> | 
-            State: <span className="font-semibold text-foreground">{state}</span>
+            Enter your information to calculate your tax liability
           </p>
         </div>
+
+        {/* Profile and State Selection */}
+        <Card className="mb-6">
+          <CardHeader>
+            <CardTitle>Your Profile</CardTitle>
+            <CardDescription>Select your taxpayer profile and state</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="profile">Taxpayer Profile</Label>
+                <Select 
+                  value={profile || ''} 
+                  onValueChange={(value) => handleProfileChange(value as UserProfile)}
+                >
+                  <SelectTrigger id="profile">
+                    <SelectValue placeholder="Select your profile" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="employee">Employee</SelectItem>
+                    <SelectItem value="self-employed">Self Employed</SelectItem>
+                    <SelectItem value="small-business">Small Business</SelectItem>
+                    <SelectItem value="corporation">Corporation</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label htmlFor="state">State of Residence</Label>
+                <Select 
+                  value={state || ''} 
+                  onValueChange={(value) => handleStateChange(value as NigerianState)}
+                >
+                  <SelectTrigger id="state">
+                    <SelectValue placeholder="Select your state" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {NIGERIAN_STATES.map((stateName) => (
+                      <SelectItem key={stateName} value={stateName}>
+                        {stateName}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            {(!profile || !state) && (
+              <Alert>
+                <AlertCircle className="h-4 w-4" />
+                <AlertDescription>
+                  Please select both your profile and state to continue
+                </AlertDescription>
+              </Alert>
+            )}
+          </CardContent>
+        </Card>
 
         {/* Employee Form */}
         {profile === 'employee' && (
