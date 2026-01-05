@@ -1,4 +1,4 @@
-# Nigerian Tax Calculator
+# Finiva - Nigerian Tax Calculator
 
 A comprehensive tax calculation application for Nigerian citizens and businesses. Calculate your tax obligations accurately using the Nigeria Tax Act 2025 rules administered by the Nigeria Revenue Service (NRS).
 
@@ -215,7 +215,7 @@ For questions about Nigerian tax laws, consult:
 
 ## License
 
-© 2026 Nigerian Tax Calculator. All rights reserved.
+© 2026 Finiva. All rights reserved.
 
 ## Disclaimer
 

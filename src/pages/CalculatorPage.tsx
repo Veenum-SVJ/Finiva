@@ -146,7 +146,7 @@ export default function CalculatorPage() {
         </Button>
 
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground mb-2">Tax Calculator</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-2">Finiva Tax Calculator</h1>
           <p className="text-muted-foreground">
             Enter your information to calculate your tax liability
           </p>

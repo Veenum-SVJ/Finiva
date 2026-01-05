@@ -45,10 +45,14 @@ export default function HomeScreen() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-center space-y-2 pt-8"
+          className="text-center space-y-4 pt-8"
         >
-          <h1 className="text-3xl font-bold text-foreground">Nigerian Tax Calculator</h1>
-          <p className="text-muted-foreground">Nigeria Tax Act 2025</p>
+          <div className="w-24 h-24 mx-auto">
+            <img src="/logo.png" alt="Finiva Logo" className="w-full h-full object-contain" />
+          </div>
+          <h1 className="text-3xl font-bold text-foreground">Finiva</h1>
+          <p className="text-muted-foreground">Nigerian Tax Calculator</p>
+          <p className="text-sm text-muted-foreground">Nigeria Tax Act 2025</p>
         </motion.div>
 
         {/* Menu Grid */}
@@ -92,10 +96,11 @@ export default function HomeScreen() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="text-center text-sm text-muted-foreground pt-4"
+          className="text-center text-sm text-muted-foreground pt-4 pb-8"
         >
           <p>All calculations are based on the Nigeria Tax Act 2025</p>
           <p className="mt-1">Administered by the Nigeria Revenue Service (NRS)</p>
+          <p className="mt-4 text-xs">© 2026 Finiva. All rights reserved.</p>
         </motion.div>
       </div>
     </div>

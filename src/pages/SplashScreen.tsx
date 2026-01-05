@@ -33,18 +33,18 @@ export default function SplashScreen() {
           initial={{ y: -20 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center"
+          className="w-32 h-32 flex items-center justify-center"
         >
-          <Calculator className="w-12 h-12 text-primary" />
+          <img src="/logo.png" alt="Finiva Logo" className="w-full h-full object-contain" />
         </motion.div>
         
         <motion.h1
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="text-2xl font-bold text-foreground"
+          className="text-3xl font-bold text-foreground"
         >
-          Nigerian Tax Calculator
+          Finiva
         </motion.h1>
         
         <motion.p
@@ -52,6 +52,15 @@ export default function SplashScreen() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.9 }}
           className="text-sm text-muted-foreground"
+        >
+          Nigerian Tax Calculator
+        </motion.p>
+        
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 1.1 }}
+          className="text-xs text-muted-foreground"
         >
           2025 Tax Act
         </motion.p>

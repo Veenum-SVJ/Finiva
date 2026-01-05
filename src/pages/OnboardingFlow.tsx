@@ -87,12 +87,15 @@ export default function OnboardingFlow() {
               transition={{ duration: 0.4 }}
               className="space-y-8"
             >
-              <div className="text-center space-y-4">
-                <h1 className="text-3xl font-bold text-foreground">
-                  Welcome to Nigerian Tax Calculator
+              <div className="text-center space-y-6">
+                <div className="w-32 h-32 mx-auto">
+                  <img src="/logo.png" alt="Finiva Logo" className="w-full h-full object-contain" />
+                </div>
+                <h1 className="text-4xl font-bold text-foreground">
+                  Welcome to Finiva
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-md mx-auto">
-                  Calculate your tax obligations accurately with the Nigeria Tax Act 2025 rules.
+                  Your Nigerian Tax Calculator. Calculate your tax obligations accurately with the Nigeria Tax Act 2025 rules.
                 </p>
               </div>
 
