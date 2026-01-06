@@ -5,14 +5,16 @@ The app helps Nigerian citizens and businesses understand their tax obligations 
 
 ## 2. User Segments
 - Employees
-- Self employed workers\n- Small business owners and SMEs
+- Self employed workers
+- Small business owners and SMEs
 - Corporations
 - Citizens with little tax knowledge
-\n## 3. Problem Statement\nMany Nigerians do not understand the new 2025 tax rules. They risk wrong payments. They need a tool that shows accurate tax amounts for their profile. They need clear explanations that match the new laws.
+
+## 3. Problem Statement
+Many Nigerians do not understand the new 2025 tax rules. They risk wrong payments. They need a tool that shows accurate tax amounts for their profile. They need clear explanations that match the new laws.
 
 ## 4. Core Use Cases
-- You enter income. You see tax owed.
-- You select your profile. You see only fields that fit your case.
+- You enter income. You see tax owed.\n- You select your profile. You see only fields that fit your case.
 - You check what each tax band takes from your income.
 - You view legal notes that match each rule.
 - You view all results on screen.
@@ -20,53 +22,67 @@ The app helps Nigerian citizens and businesses understand their tax obligations 
 - You explore tax planning options.
 
 ## 5. Key Features
-
-### 5.1 User Profile Setup\n- Simple onboarding flow\n- User selects one profile:\n  - Employee
+\n### 5.1 User Profile Setup
+- Simple onboarding flow
+- User selects one profile:\n  - Employee
   - Self employed
   - Small business owner or SME
-  - Corporation
-- The app loads the right input template
+  - Corporation\n- The app loads the right input template
 
 ### 5.2 Income and Expense Entry
+\n**Unified Earnings Calculation System:**
+\nThe system provides a flexible earnings input module that supports three calculation modes. Users select one mode per earnings entry, and the system automatically computes equivalents for the other two periods.
 
+**Calculation Modes:**
+
+- **Annual Mode:**
+  - User Input Field: Total Annual Amount\n  - Auto-Calculation: Monthly = Annual / 12 and Daily = Annual / 365 (or 366 for leap years)
+\n- **Monthly Mode:**
+  - User Input Field: Fixed Monthly Amount
+  - Auto-Calculation: Annual = Monthly × 12 and Daily = (Monthly × 12) / 365\n
+- **Daily Mode:**
+  - User Input Field 1: Daily Rate
+  - User Input Field 2: Number of Days applicable\n  - Auto-Calculation: Annual = Daily Rate × Number of Days × (12 / Period in Months)
+
+**UI Component Requirements:**
+- Dropdown menu to select calculation mode (Annual, Monthly, Daily)
+- Input fields that dynamically change based on selected mode
+- Clear, locked display showing calculated annual total for each entry
+- Summary section aggregating annual totals from all earnings entries to show Grand Total Annual Earnings
+- Data validation for all numerical inputs
+- Helper text or tooltips explaining conversion logic\n- Appropriate rounding to two decimal places for currency display
+- Backend maintains precision even if displayed figures are rounded\n
 **Employee fields:**
-- Gross salary
-- Allowances
-- Bonuses
+- Gross salary (using unified earnings calculation system)
+- Allowances\n- Bonuses
 - Pension contributions (8 percent)
 - NHF (2.5 percent)
-- NHIS\n- Annual rent
-- Taxable benefits
-
-**Self employed fields:**
-- Net income after expenses
+- NHIS\n- Annual rent\n- Taxable benefits
+\n**Self employed fields:**
+- Net income after expenses (using unified earnings calculation system)
 - Annual rent
-- NHF
-- NHIS
+- NHF\n- NHIS
 - Pension
-
-**Small business and SME fields:**
-- Total revenue
-- Business expenses\n- Capital spending
+\n**Small business and SME fields:**
+- Total revenue (using unified earnings calculation system)
+- Business expenses
+- Capital spending
 - Asset value
 - VAT collected (output VAT)
 - VAT paid (input VAT)
 \n**Corporation fields:**
-- Total revenue
+- Total revenue (using unified earnings calculation system)
 - Cost of sales
 - Operating expenses
 - Capital spending
-- Asset sales\n- Debt interest
-- VAT collected
-- VAT paid
+- Asset sales
+- Debt interest
+- VAT collected\n- VAT paid
 - Global turnover (for large groups)
 
-### 5.3 Tax Engine\n
-**Personal Income Tax (PIT):**
-- Exempt first ₦800,000
-- Apply progressive bands:
-  - 15 percent
-  - 18 percent
+### 5.3 Tax Engine
+\n**Personal Income Tax (PIT):**
+- Exempt first ₦800,000\n- Apply progressive bands:\n  - 15 percent\n  - 18 percent
   - 21 percent
   - 23 percent
   - 25 percent
@@ -76,56 +92,54 @@ The app helps Nigerian citizens and businesses understand their tax obligations 
 - Show tax in each band
 - Show PAYE monthly and yearly
 - Show net pay
-
-**Corporate Income Tax (CIT):**\n- 30 percent on profit
-- 4 percent Development Levy on profit
-- Apply small business exemption:
-  - Revenue under ₦50 to ₦100 million
+\n**Corporate Income Tax (CIT):**
+- 30 percent on profit\n- 4 percent Development Levy on profit
+- Apply small business exemption:\n  - Revenue under ₦50 to ₦100 million
   - Assets under ₦250 million
   - If qualified: CIT, CGT and Development Levy are zero
 - Apply full loss carry forward rules
 - Old minimum tax is removed
-\n**VAT:**
+
+**VAT:**
 - 7.5 percent on output
 - Full input credit on goods and services
 - Show VAT payable or refundable
-
-**Withholding Tax (WHT):**
+\n**Withholding Tax (WHT):**
 - Standard rates by payment type
-- 5 percent for common services\n- User enters payment type (rents, service fees, dividends)\n- Show WHT owed\n
+- 5 percent for common services
+- User enters payment type (rents, service fees, dividends)
+- Show WHT owed
+
 **Capital Gains Tax (CGT):**
 - 30 percent on gains for individuals and companies
 - Exempt for small businesses meeting criteria
-- Show gain and tax
-
+- Show gain and tax\n
 **Stamp Duty:**
 - ₦1,000 on contracts
 - User enters contract details
-
-**Global Minimum Tax:**
-- For large groups with global turnover triggering threshold\n- 15 percent global minimum tax
-- Compute top ups
-
+\n**Global Minimum Tax:**
+- For large groups with global turnover triggering threshold
+- 15 percent global minimum tax
+- Compute top ups\n
 **State and Local Taxes:**
-- User selects state
-- App shows state based rules
-- Show land use charges
-- Show local property taxes
-- Clarify PIT remittance to state of residence\n
+- User selects state\n- App shows state based rules
+- Show land use charges\n- Show local property taxes
+- Clarify PIT remittance to state of residence
+
 ### 5.4 Output Screen
 - Show summary:
   - Total tax owed
   - Each tax type with its own line
 - Show how each band worked
-- Show reliefs
-- Show deductions\n- Show VAT net position\n- Show legal notes under each item
+- Show reliefs\n- Show deductions
+- Show VAT net position
+- Show legal notes under each item
 - Show state tax notes when needed
 - Include charts or tables for breakdown
 
 ### 5.5 Legal References
 - Each rule shows a short note:\n  - Tax band source from Nigeria Tax Act 2025
-  - Relief source
-  - Corporate levy source
+  - Relief source\n  - Corporate levy source
   - VAT input rules
   - NRS administration notes
 - User taps a note to read more
@@ -135,64 +149,59 @@ The app helps Nigerian citizens and businesses understand their tax obligations 
 ### 5.6 Multi Tax Support
 - Users can add modules for:
   - VAT
-  - CIT
-  - WHT
+  - CIT\n  - WHT
   - CGT
-  - Stamp duty\n- VAT uses output minus input at 7.5 percent\n- WHT modules estimate withholding on rents, service fees or dividends
-
-### 5.7 Scenario Comparison
+  - Stamp duty
+- VAT uses output minus input at 7.5 percent
+- WHT modules estimate withholding on rents, service fees or dividends
+\n### 5.7 Scenario Comparison
 - Users can view old vs new regime results
 - Compare tax amounts under previous laws vs 2025 rules
 - Show differences clearly
-
-### 5.8 Tax Planning
+\n### 5.8 Tax Planning
 - App highlights legal ways to lower tax:
   - Pension contributions
-  - Rent relief
-  - NHF and NHIS deductions
+  - Rent relief\n  - NHF and NHIS deductions
 - Show impact of each option
 
-### 5.9 History
-- User views past calculations
+### 5.9 History\n- User views past calculations
 - Stored locally
 - User opens old results
 - User starts a new session without losing old data
 
 ### 5.10 Filing Reminders
-- User sees reminders for filing dates:
-  - Annual PIT returns
+- User sees reminders for filing dates:\n  - Annual PIT returns
   - Quarterly CIT filings
   - VAT filing dates
 - Reminders stay inside the app
-- Can sync to calendar\n
+- Can sync to calendar
+
 ### 5.11 Education Section
-- Short pages:
-  - How PIT works under 2025 rules
-  - How CIT works
-  - How VAT works
-  - How WHT works
-  - How PAYE works\n  - Income rules for residents\n- Simple language
+- Short pages:\n  - How PIT works under 2025 rules
+  - How CIT works\n  - How VAT works\n  - How WHT works\n  - How PAYE works
+  - Income rules for residents
+- Simple language
 - No long texts
-- Include glossary
-- Include help page with summaries of 2025 rules\n
+- Include glossary\n- Include help page with summaries of 2025 rules
+
 ### 5.12 Language Support
 - Labels are clear with tooltips for rules like pension limits
 - Support major local languages
 
-### 5.13 Offline and Online Use\n- Calculations work offline
+### 5.13 Offline and Online Use
+- Calculations work offline
 - Online mode fetches updated rules when needed
-
-## 6. Non Features
+\n## 6. Non Features
 - No export
-- No PDF
-- No paid tier
+- No PDF\n- No paid tier
 - No login required
-
-## 7. Functional Requirements
+\n## 7. Functional Requirements
 
 ### 7.1 Input Validation
-- Check numeric input\n- Reject invalid entries
-- Guide user with short prompts\n- No empty fields for required data
+- Check numeric input
+- Reject invalid entries
+- Guide user with short prompts
+- No empty fields for required data
 
 ### 7.2 Calc Engine Rules
 - Load correct rules by profile
@@ -206,7 +215,8 @@ The app helps Nigerian citizens and businesses understand their tax obligations 
 - Store user profile
 - Store past results
 - Store settings
-- No cloud sync\n- Encrypt storage
+- No cloud sync
+- Encrypt storage
 
 ### 7.4 Performance
 - All calculations run on device
@@ -216,11 +226,10 @@ The app helps Nigerian citizens and businesses understand their tax obligations 
 - Store all data on device
 - Encrypt storage
 - Do not ask for personal identifiers
-
-### 7.6 Data Management
+\n### 7.6 Data Management
 - Users save profiles and past calculations
-- Users can print or share summaries\n
-## 8. Design Requirements
+- Users can print or share summaries
+\n## 8. Design Requirements
 - Clean layout
 - Labels above fields
 - Short text
@@ -231,14 +240,17 @@ The app helps Nigerian citizens and businesses understand their tax obligations 
 - Tooltips for complex rules
 
 ## 9. Legal Compliance
-- Follow Nigeria Tax Act 2025\n- Follow Nigeria Revenue Service Act 2025
+- Follow Nigeria Tax Act 2025
+- Follow Nigeria Revenue Service Act 2025
 - Reference professional summaries from Mercans, Deloitte, Baker Tilly and similar sources
 - Include e filing and e invoicing guidance
-- Include Ombud system information\n
+- Include Ombud system information
+
 ## 10. App Flow and Interaction Design
 \n### 10.1 Splash Screen
 - Short logo fade animation
-- Light motion on entry\n- Clean white background with app logo centered
+- Light motion on entry
+- Clean white background with app logo centered
 - Use soft rounded shapes
 - Slow fade in animation
 - Minimal text
@@ -268,18 +280,21 @@ The app helps Nigerian citizens and businesses understand their tax obligations 
 - Proceed button slides up from bottom
 - Avoid busy visuals
 
-### 10.3 Home Screen
-- Four large buttons in grid layout:\n  - Start calculation
+### 10.3 Home Screen\n- Four large buttons in grid layout:\n  - Start calculation
   - View past results
   - Tax education
-  - Settings\n- Simple icons for each button
+  - Settings
+- Simple icons for each button
 - Subtle shadows on buttons
 - Small scale up effect on tap
 - Minimal page design
 
 ### 10.4 Calculation Flow
-
-**Step 1 - Income Type Screen:**
+\n**Step 1 - Income Type Screen:**
+- Unified earnings calculation module appears first
+- Dropdown to select calculation mode (Annual, Monthly, Daily)
+- Input fields dynamically change based on mode selection
+- Clear display of calculated annual total
 - Fields appear one by one with fade animation
 - Simple labels above fields
 - Clean numeric keypad for number entry
@@ -300,8 +315,7 @@ The app helps Nigerian citizens and businesses understand their tax obligations 
   - Revenue
   - Expenses
   - VAT collected
-  - VAT paid
-- Icons for each category
+  - VAT paid\n- Icons for each category
 - Cards expand when opened
 - Subtle border on each card
 
@@ -310,13 +324,15 @@ The app helps Nigerian citizens and businesses understand their tax obligations 
 - Each card shows summary with small arrow icon to expand
 - Blocks animate with small slide\n- Slow vertical slide when expanding details
 - Wide spacing between items
-- Avoid bright colors\n
+- Avoid bright colors
+
 **Step 5 - Calculate:**
 - Short loading motion for one second
 - Circular progress animation
 \n### 10.5 Results Screen\n- Total tax displayed at top in bold number
 - Number counts up from zero animation
-- Section cards for:\n  - Personal income tax
+- Section cards for:
+  - Personal income tax
   - Corporate tax
   - VAT
   - WHT
@@ -330,10 +346,12 @@ The app helps Nigerian citizens and businesses understand their tax obligations 
 ### 10.6 Education Section
 - Short text in blocks
 - Small icons for each topic
-- Text fades in\n- Cards reveal definitions
+- Text fades in
+- Cards reveal definitions
 - Each block animates with gentle rise
 - Short line length
-- Avoid heavy colors\n
+- Avoid heavy colors
+
 ### 10.7 History Screen
 - List of past results in cards
 - Each card shows date and summary
@@ -349,29 +367,29 @@ The app helps Nigerian citizens and businesses understand their tax obligations 
   - Dark or light theme
 - State selection dropdown
 - Each row slides slightly when tapped
-- Clean layout with spaced rows\n- Buttons animate with slight scale\n\n## 11. Detailed UI/UX Design Prompts
+- Clean layout with spaced rows
+- Buttons animate with slight scale\n\n## 11. Detailed UI/UX Design Prompts
 
 ### 11.1 Splash Screen Prompt
 Design a clean splash screen with a white background. Place the app logo in the center. Use soft rounded shapes. Add a slow fade in animation. Keep all text minimal.\n
-### 11.2 Onboarding Prompt
-Create a simple onboarding layout with short copy. Use large readable text. Use one action button at the bottom. Animate transitions with soft slide motions. Use a calm color palette. Avoid clutter.
+### 11.2 Onboarding Prompt\nCreate a simple onboarding layout with short copy. Use large readable text. Use one action button at the bottom. Animate transitions with soft slide motions. Use a calm color palette. Avoid clutter.
 
 ### 11.3 Profile Selection Prompt
-Design four selection cards. Each card has a simple icon and a title. Use equal spacing. When a card is tapped, it scales slightly. Keep background light. Use thin dividers.
-
+Design four selection cards. Each card has a simple icon and a title. Use equal spacing. When a card is tapped, it scales slightly. Keep background light. Use thin dividers.\n
 ### 11.4 State Selection Prompt
 Show a clean dropdown. Use a simple arrow icon. When the dropdown opens, animate items with a soft fade. Keep all items readable. Avoid busy visuals.
 
 ### 11.5 Home Screen Prompt
-Use four large buttons arranged in a grid. Add simple icons for each. Buttons have subtle shadows. On tap, use a small scale up effect. Keep the page minimal.\n
+Use four large buttons arranged in a grid. Add simple icons for each. Buttons have subtle shadows. On tap, use a small scale up effect. Keep the page minimal.
+
 ### 11.6 Input Form Prompt
-Use a vertical form layout. Labels appear above fields. Fields have rounded corners. Each field fades in as the user scrolls. Use a clean numeric keypad for numbers. Show short hints but avoid long explanations.
+Use a vertical form layout. Labels appear above fields. Fields have rounded corners. Each field fades in as the user scrolls. Use a clean numeric keypad for numbers. Show short hints but avoid long explanations. Include unified earnings calculation module with dropdown for mode selection and dynamic input fields.
 
 ### 11.7 Review Screen Prompt
 Use stacked cards. Each card shows a summary. Add a small arrow icon to expand details. Use a slow vertical slide when expanding. Keep spacing wide. Avoid bright colors.
+\n### 11.8 Results Prompt
+Use a bold number for total tax. Animate with a count up. Show categories in expandable cards. Use thin dividers. Show legal notes in a small text block below. Keep the page calm and structured.
 
-### 11.8 Results Prompt
-Use a bold number for total tax. Animate with a count up. Show categories in expandable cards. Use thin dividers. Show legal notes in a small text block below. Keep the page calm and structured.\n
 ### 11.9 VAT and Business Input Prompt
 Use collapsible sections. Each section opens with a smooth slide. Show icons for revenue, expenses and VAT. Use a subtle border on each card.\n
 ### 11.10 History Prompt

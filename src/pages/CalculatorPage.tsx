@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { EarningsInput } from '@/components/ui/earnings-input';
 import { getSettings, saveUserProfile, saveUserState } from '@/utils/storage';
 import { WHT_PAYMENT_TYPES, NIGERIAN_STATES, type UserProfile, type NigerianState, type WHTInput } from '@/types/tax';
 import { ArrowLeft, Plus, Trash2, AlertCircle } from 'lucide-react';
@@ -212,40 +213,40 @@ export default function CalculatorPage() {
           <Card className="mb-6">
             <CardHeader>
               <CardTitle>Income Information</CardTitle>
-              <CardDescription>Enter your annual income and deductions</CardDescription>
+              <CardDescription>Enter your annual income and deductions with flexible calculation modes</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="annualSalary">Annual Salary (₦)</Label>
-                  <Input
-                    id="annualSalary"
-                    type="number"
-                    value={annualSalary}
-                    onChange={(e) => setAnnualSalary(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="allowances">Allowances (₦)</Label>
-                  <Input
-                    id="allowances"
-                    type="number"
-                    value={allowances}
-                    onChange={(e) => setAllowances(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="bonuses">Bonuses (₦)</Label>
-                  <Input
-                    id="bonuses"
-                    type="number"
-                    value={bonuses}
-                    onChange={(e) => setBonuses(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
+            <CardContent className="space-y-6">
+              <EarningsInput
+                label="Annual Salary"
+                value={annualSalary}
+                onChange={setAnnualSalary}
+                id="annualSalary"
+                helpText="Your base salary. Choose annual, monthly, or daily calculation mode."
+              />
+              
+              <Separator />
+              
+              <EarningsInput
+                label="Allowances"
+                value={allowances}
+                onChange={setAllowances}
+                id="allowances"
+                helpText="Housing, transport, and other allowances. These are taxable."
+              />
+              
+              <Separator />
+              
+              <EarningsInput
+                label="Bonuses"
+                value={bonuses}
+                onChange={setBonuses}
+                id="bonuses"
+                helpText="Annual bonuses, 13th month salary, performance bonuses, etc."
+              />
+              
+              <Separator />
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
                 <div>
                   <Label htmlFor="pensionContributions">Pension Contributions (₦)</Label>
                   <Input
@@ -296,20 +297,20 @@ export default function CalculatorPage() {
           <Card className="mb-6">
             <CardHeader>
               <CardTitle>Business Information</CardTitle>
-              <CardDescription>Enter your business income and expenses</CardDescription>
+              <CardDescription>Enter your business income and expenses with flexible calculation modes</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
+              <EarningsInput
+                label="Gross Revenue"
+                value={grossRevenue}
+                onChange={setGrossRevenue}
+                id="grossRevenue"
+                helpText="Total income from your business before expenses. Choose annual, monthly, or daily calculation mode."
+              />
+              
+              <Separator />
+              
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="grossRevenue">Gross Revenue (₦)</Label>
-                  <Input
-                    id="grossRevenue"
-                    type="number"
-                    value={grossRevenue}
-                    onChange={(e) => setGrossRevenue(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
                 <div>
                   <Label htmlFor="businessExpenses">Business Expenses (₦)</Label>
                   <Input
@@ -370,9 +371,9 @@ export default function CalculatorPage() {
           <Card className="mb-6">
             <CardHeader>
               <CardTitle>Business Financials</CardTitle>
-              <CardDescription>Enter your company's financial information (2025 Tax Act)</CardDescription>
+              <CardDescription>Enter your company's financial information with flexible calculation modes (2025 Tax Act)</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
               <Alert>
                 <AlertDescription>
                   <strong>Small Business Exemption:</strong> If your revenue is below ₦50-100M AND total assets are below ₦250M, 
@@ -380,17 +381,17 @@ export default function CalculatorPage() {
                 </AlertDescription>
               </Alert>
               
+              <EarningsInput
+                label="Total Revenue"
+                value={totalRevenue}
+                onChange={setTotalRevenue}
+                id="totalRevenue"
+                helpText="Total business revenue. Choose annual, monthly, or daily calculation mode."
+              />
+              
+              <Separator />
+              
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="totalRevenue">Total Revenue (₦)</Label>
-                  <Input
-                    id="totalRevenue"
-                    type="number"
-                    value={totalRevenue}
-                    onChange={(e) => setTotalRevenue(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
                 <div>
                   <Label htmlFor="totalAssets">Total Assets (₦)</Label>
                   <Input
