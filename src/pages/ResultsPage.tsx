@@ -212,30 +212,119 @@ export default function ResultsPage() {
           <Card className="mb-6">
             <CardHeader>
               <CardTitle>Personal Income Tax (PIT)</CardTitle>
-              <CardDescription>Breakdown of your personal income tax</CardDescription>
+              <CardDescription>Breakdown of your personal income tax with CRA calculation</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
+              {/* Section A: Tax Calculation Breakdown */}
+              <div>
+                <h3 className="text-lg font-bold mb-4 text-primary">A. Tax Calculation Breakdown</h3>
+                
+                {/* Step 1: Annual Gross Income */}
+                <div className="mb-4 p-4 bg-muted/50 rounded-lg">
+                  <p className="text-sm font-medium text-muted-foreground mb-1">Step 1: Annual Gross Income</p>
+                  <p className="text-2xl font-bold">{formatNaira(result.pit.grossIncome)}</p>
+                </div>
+
+                {/* Step 2: Consolidated Relief Allowance (CRA) Calculation */}
+                <div className="mb-4 p-4 bg-primary/5 border-2 border-primary/20 rounded-lg">
+                  <p className="text-sm font-bold text-primary mb-3">Step 2: Consolidated Relief Allowance (CRA) Calculation</p>
+                  <div className="space-y-2 ml-4">
+                    <div className="flex justify-between items-center">
+                      <p className="text-sm text-muted-foreground">• Fixed Relief:</p>
+                      <p className="font-semibold">{formatNaira(result.pit.cra.fixedAmount)}</p>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <p className="text-sm text-muted-foreground">• 20% of Gross Income:</p>
+                      <p className="font-semibold">{formatNaira(result.pit.cra.percentageAmount)}</p>
+                    </div>
+                    <Separator className="my-2" />
+                    <div className="flex justify-between items-center bg-primary/10 p-2 rounded">
+                      <p className="font-bold text-primary">Total CRA:</p>
+                      <p className="text-xl font-bold text-primary">{formatNaira(result.pit.cra.totalCRA)}</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-3 italic">
+                    Formula: CRA = ₦200,000 + (20% × Gross Income)
+                  </p>
+                </div>
+
+                {/* Step 3: Other Reliefs (if any) */}
+                {(result.pit.reliefs.pension > 0 || result.pit.reliefs.nhf > 0 || 
+                  result.pit.reliefs.nhis > 0 || result.pit.reliefs.rent > 0) && (
+                  <div className="mb-4 p-4 bg-muted/50 rounded-lg">
+                    <p className="text-sm font-medium text-muted-foreground mb-3">Additional Reliefs Applied:</p>
+                    <div className="space-y-2 ml-4">
+                      {result.pit.reliefs.pension > 0 && (
+                        <div className="flex justify-between items-center">
+                          <p className="text-sm">• Pension Contributions:</p>
+                          <p className="font-semibold">{formatNaira(result.pit.reliefs.pension)}</p>
+                        </div>
+                      )}
+                      {result.pit.reliefs.nhf > 0 && (
+                        <div className="flex justify-between items-center">
+                          <p className="text-sm">• NHF Contributions:</p>
+                          <p className="font-semibold">{formatNaira(result.pit.reliefs.nhf)}</p>
+                        </div>
+                      )}
+                      {result.pit.reliefs.nhis > 0 && (
+                        <div className="flex justify-between items-center">
+                          <p className="text-sm">• NHIS Contributions:</p>
+                          <p className="font-semibold">{formatNaira(result.pit.reliefs.nhis)}</p>
+                        </div>
+                      )}
+                      {result.pit.reliefs.rent > 0 && (
+                        <div className="flex justify-between items-center">
+                          <p className="text-sm">• Rent Relief (20% of rent, max ₦500k):</p>
+                          <p className="font-semibold">{formatNaira(result.pit.reliefs.rent)}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Taxable Income */}
+                <div className="mb-4 p-4 bg-muted/50 rounded-lg">
+                  <p className="text-sm font-medium text-muted-foreground mb-1">Step 3: Taxable Income</p>
+                  <p className="text-sm text-muted-foreground mb-2">
+                    (Gross Income - Total Deductions)
+                  </p>
+                  <p className="text-2xl font-bold text-primary">{formatNaira(result.pit.taxableIncome)}</p>
+                  <p className="text-xs text-muted-foreground mt-2">
+                    Total Deductions: {formatNaira(result.pit.totalDeductions)}
+                  </p>
+                </div>
+
+                {/* Step 5: Tax Payable */}
+                <div className="p-4 bg-primary/10 border-2 border-primary rounded-lg">
+                  <p className="text-sm font-medium text-muted-foreground mb-1">Step 4: Tax Payable</p>
+                  <p className="text-3xl font-bold text-primary">{formatNaira(result.pit.totalTax)}</p>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Monthly PAYE: {formatNaira(result.pit.monthlyTax)}
+                  </p>
+                </div>
+              </div>
+
+              <Separator />
+
+              {/* Section B: User Explanation */}
+              <div className="p-4 bg-accent/50 rounded-lg border-l-4 border-primary">
+                <h3 className="text-lg font-bold mb-3 text-primary">B. Understanding Your CRA Benefit</h3>
+                <p className="text-sm leading-relaxed">
+                  Your <strong>Consolidated Relief Allowance (CRA)</strong> of{' '}
+                  <strong className="text-primary">{formatNaira(result.pit.cra.totalCRA)}</strong> has been 
+                  deducted from your gross income. This reduces your taxable income from{' '}
+                  <strong>{formatNaira(result.pit.grossIncome)}</strong> to{' '}
+                  <strong className="text-primary">{formatNaira(result.pit.taxableIncome)}</strong>, 
+                  thereby lowering your overall tax liability.
+                </p>
+                <p className="text-xs text-muted-foreground mt-3 italic">
+                  The CRA is a mandatory relief under Nigerian PAYE rules, calculated as ₦200,000 plus 20% of your annual gross income.
+                </p>
+              </div>
+
+              <Separator />
+
               <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-sm text-muted-foreground">Gross Income</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.pit.grossIncome)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Total Deductions</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.pit.totalDeductions)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Taxable Income</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.pit.taxableIncome)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Annual Tax</p>
-                  <p className="text-lg font-semibold text-primary">{formatNaira(result.pit.totalTax)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Monthly PAYE</p>
-                  <p className="text-lg font-semibold text-primary">{formatNaira(result.pit.monthlyTax)}</p>
-                </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Monthly Net Pay</p>
                   <p className="text-lg font-semibold">{formatNaira(result.pit.monthlyNetPay)}</p>
@@ -245,7 +334,7 @@ export default function ResultsPage() {
               <Separator />
 
               <div>
-                <h4 className="font-semibold mb-3">Tax Bands</h4>
+                <h4 className="font-semibold mb-3">Tax Bands Applied</h4>
                 <div className="space-y-2">
                   {result.pit.taxBands.map((band, index) => (
                     <div key={index} className="flex justify-between items-center p-3 bg-muted rounded-lg">
@@ -262,8 +351,12 @@ export default function ResultsPage() {
               <Separator />
 
               <div>
-                <h4 className="font-semibold mb-3">Reliefs Applied</h4>
+                <h4 className="font-semibold mb-3">Reliefs Summary</h4>
                 <div className="grid grid-cols-2 gap-3">
+                  <div className="p-3 bg-primary/10 rounded-lg border border-primary/20">
+                    <p className="text-sm text-muted-foreground">CRA (Consolidated Relief)</p>
+                    <p className="font-bold text-primary">{formatNaira(result.pit.cra.totalCRA)}</p>
+                  </div>
                   {result.pit.reliefs.pension > 0 && (
                     <div className="p-3 bg-muted rounded-lg">
                       <p className="text-sm text-muted-foreground">Pension</p>

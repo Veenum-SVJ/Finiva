@@ -91,6 +91,11 @@ export interface PITResult {
   totalTax: number;
   monthlyTax: number; // For PAYE
   monthlyNetPay: number; // For employees
+  cra: {
+    fixedAmount: number; // Fixed ₦200,000
+    percentageAmount: number; // 20% of gross income
+    totalCRA: number; // Total CRA
+  };
   reliefs: {
     pension: number;
     nhf: number;

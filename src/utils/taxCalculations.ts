@@ -36,6 +36,10 @@ const VAT_RATE = 7.5; // 7.5%
 const CGT_RATE = 30; // 30%
 const CGT_THRESHOLD = 0; // No threshold, all gains taxable
 
+// Consolidated Relief Allowance (CRA) - Official PAYE Formula
+const CRA_FIXED_AMOUNT = 200000; // Fixed ₦200,000
+const CRA_PERCENTAGE = 20; // 20% of Annual Gross Income
+
 // Rent relief (2025 Tax Act)
 const RENT_RELIEF_RATE = 20; // 20% of annual rent
 const RENT_RELIEF_CAP = 500000; // Maximum ₦500,000 relief
@@ -49,7 +53,7 @@ const STAMP_DUTY_STANDARD = 1000; // ₦1,000 on contracts
 
 /**
  * Calculate Personal Income Tax (PIT) for employees and self-employed
- * Updated for 2025 Tax Act
+ * Updated for 2025 Tax Act with proper CRA calculation
  */
 export function calculatePIT(
   input: EmployeeInput | SelfEmployedInput,
@@ -65,7 +69,12 @@ export function calculatePIT(
     grossIncome = selfInput.grossRevenue - selfInput.businessExpenses;
   }
 
-  // Calculate reliefs
+  // Calculate Consolidated Relief Allowance (CRA) - Official PAYE Formula
+  // CRA = ₦200,000 + (20% of Annual Gross Income)
+  const craPercentageAmount = (grossIncome * CRA_PERCENTAGE) / 100;
+  const totalCRA = CRA_FIXED_AMOUNT + craPercentageAmount;
+
+  // Calculate additional reliefs
   const pensionRelief = isEmployee 
     ? (input as EmployeeInput).pensionContributions || 0 
     : (input as SelfEmployedInput).pension || 0;
@@ -77,7 +86,8 @@ export function calculatePIT(
   const rentRelief = Math.min(calculatedRentRelief, RENT_RELIEF_CAP);
   const rentCapped = calculatedRentRelief > RENT_RELIEF_CAP;
 
-  const totalDeductions = pensionRelief + nhfRelief + nhisRelief + rentRelief;
+  // Total deductions = CRA + Other Reliefs
+  const totalDeductions = totalCRA + pensionRelief + nhfRelief + nhisRelief + rentRelief;
   const taxableIncome = Math.max(0, grossIncome - totalDeductions);
 
   // Calculate tax by bands
@@ -147,6 +157,11 @@ export function calculatePIT(
     totalTax,
     monthlyTax,
     monthlyNetPay,
+    cra: {
+      fixedAmount: CRA_FIXED_AMOUNT,
+      percentageAmount: craPercentageAmount,
+      totalCRA,
+    },
     reliefs: {
       pension: pensionRelief,
       nhf: nhfRelief,
