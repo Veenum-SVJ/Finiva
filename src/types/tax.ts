@@ -20,14 +20,12 @@ export interface EmployeeInput {
   pensionContributions: number;
   nhf: number;
   nhis: number;
-  annualRent: number;
 }
 
 // Self-employed input data
 export interface SelfEmployedInput {
   grossRevenue: number;
   businessExpenses: number;
-  annualRent: number;
   nhf: number;
   nhis: number;
   pension: number;
@@ -100,8 +98,6 @@ export interface PITResult {
     pension: number;
     nhf: number;
     nhis: number;
-    rent: number;
-    rentCapped: boolean; // If rent relief was capped at ₦500k
   };
   taxPlanningTips: string[]; // Suggestions to reduce tax
 }

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Income &amp; Expense Entry (Business)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#008751", // Nigerian Green
+                        "background-light": "#ffffff", // Pure white for the 'Green and White' theme
+                        "background-dark": "#0f172a", // Neutral dark slate for dark mode
+                        "surface-dark": "#1e293b", // Slate 800
+                        "border-dark": "#334155", // Slate 700
+                        "text-secondary": "#64748b", // Slate 500 for neutral secondary text
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+      padding-bottom: 90px;}
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<header class="sticky top-0 z-10 flex items-center justify-between bg-background-light/95 dark:bg-background-dark/95 px-4 py-3 backdrop-blur-md border-b border-gray-100 dark:border-border-dark/30">
+<button class="group flex size-10 shrink-0 items-center justify-center rounded-full active:bg-gray-100 dark:active:bg-surface-dark transition-colors" type="button">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">arrow_back</span>
+</button>
+<h1 class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-white">Business Financials</h1>
+<div class="size-10 shrink-0 flex items-center justify-center">
+<button class="group flex size-10 items-center justify-center rounded-full active:bg-gray-100 dark:active:bg-surface-dark transition-colors relative" type="button">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-background-dark"></span>
+</button>
+</div>
+</header>
+<div class="flex w-full flex-col items-center justify-center pt-6 pb-2">
+<div class="flex items-center gap-3">
+<div class="h-2 w-8 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-gray-200 dark:bg-border-dark"></div>
+<div class="h-2 w-2 rounded-full bg-gray-200 dark:bg-border-dark"></div>
+</div>
+<span class="mt-2 text-xs font-medium text-text-secondary">Step 1 of 3</span>
+</div>
+<div class="px-4 py-4">
+<div class="flex h-12 w-full items-center rounded-lg bg-gray-100 dark:bg-surface-dark p-1">
+<label class="group relative flex h-full flex-1 cursor-pointer items-center justify-center rounded-md px-3 text-sm font-medium transition-all">
+<input checked="" class="peer sr-only" name="currency" type="radio" value="NGN"/>
+<span class="absolute inset-0 z-0 h-full w-full rounded-md bg-white shadow-sm opacity-0 transition-opacity peer-checked:opacity-100 dark:bg-background-dark dark:shadow-[0_0_4px_rgba(0,0,0,0.3)]"></span>
+<span class="relative z-10 text-gray-500 peer-checked:text-slate-900 dark:text-text-secondary dark:peer-checked:text-white">NGN (₦)</span>
+</label>
+<label class="group relative flex h-full flex-1 cursor-pointer items-center justify-center rounded-md px-3 text-sm font-medium transition-all">
+<input class="peer sr-only" name="currency" type="radio" value="USD"/>
+<span class="absolute inset-0 z-0 h-full w-full rounded-md bg-white shadow-sm opacity-0 transition-opacity peer-checked:opacity-100 dark:bg-background-dark dark:shadow-[0_0_4px_rgba(0,0,0,0.3)]"></span>
+<span class="relative z-10 text-gray-500 peer-checked:text-slate-900 dark:text-text-secondary dark:peer-checked:text-white">USD ($)</span>
+</label>
+</div>
+</div>
+<section class="mt-2 px-4">
+<h2 class="mb-4 text-lg font-bold leading-tight tracking-tight text-slate-900 dark:text-white">Revenue &amp; VAT</h2>
+<div class="space-y-4">
+<label class="block">
+<div class="mb-2 flex items-center justify-between">
+<span class="text-sm font-medium text-slate-700 dark:text-white">Gross Revenue (excl. VAT)</span>
+<span class="material-symbols-outlined cursor-help text-text-secondary" style="font-size: 18px;">help</span>
+</div>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">₦</span>
+<input class="block w-full rounded-xl border border-gray-200 bg-white p-4 pl-9 text-base text-slate-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-border-dark dark:bg-surface-dark dark:text-white dark:placeholder:text-text-secondary/50" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+<p class="mt-1.5 text-xs text-text-secondary">Total sales before any deductions.</p>
+</label>
+<label class="block">
+<span class="mb-2 block text-sm font-medium text-slate-700 dark:text-white">VAT Collected on Sales</span>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">₦</span>
+<input class="block w-full rounded-xl border border-gray-200 bg-white p-4 pl-9 text-base text-slate-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-border-dark dark:bg-surface-dark dark:text-white dark:placeholder:text-text-secondary/50" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+</label>
+</div>
+</section>
+<div class="my-6 h-px w-full bg-gray-100 dark:bg-border-dark/50"></div>
+<section class="px-4">
+<h2 class="mb-4 text-lg font-bold leading-tight tracking-tight text-slate-900 dark:text-white">Expenses</h2>
+<div class="space-y-4">
+<label class="block">
+<span class="mb-2 block text-sm font-medium text-slate-700 dark:text-white">Cost of Sales</span>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">₦</span>
+<input class="block w-full rounded-xl border border-gray-200 bg-white p-4 pl-9 text-base text-slate-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-border-dark dark:bg-surface-dark dark:text-white dark:placeholder:text-text-secondary/50" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+</label>
+<label class="block">
+<span class="mb-2 block text-sm font-medium text-slate-700 dark:text-white">Operating Expenses</span>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">₦</span>
+<input class="block w-full rounded-xl border border-gray-200 bg-white p-4 pl-9 text-base text-slate-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-border-dark dark:bg-surface-dark dark:text-white dark:placeholder:text-text-secondary/50" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+</label>
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+<label class="block">
+<span class="mb-2 block text-sm font-medium text-slate-700 dark:text-white">Debt Interest Paid</span>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">₦</span>
+<input class="block w-full rounded-xl border border-gray-200 bg-white p-4 pl-9 text-base text-slate-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-border-dark dark:bg-surface-dark dark:text-white dark:placeholder:text-text-secondary/50" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+</label>
+<label class="block">
+<span class="mb-2 block text-sm font-medium text-slate-700 dark:text-white">VAT Paid on Purchases</span>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">₦</span>
+<input class="block w-full rounded-xl border border-gray-200 bg-white p-4 pl-9 text-base text-slate-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-border-dark dark:bg-surface-dark dark:text-white dark:placeholder:text-text-secondary/50" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+</label>
+</div>
+</div>
+</section>
+<div class="my-6 h-px w-full bg-gray-100 dark:bg-border-dark/50"></div>
+<section class="px-4 pb-4">
+<h2 class="mb-4 text-lg font-bold leading-tight tracking-tight text-slate-900 dark:text-white">Capital &amp; Assets</h2>
+<div class="space-y-4">
+<label class="block">
+<div class="mb-2 flex items-center gap-2">
+<span class="text-sm font-medium text-slate-700 dark:text-white">Capital Expenditure</span>
+</div>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">₦</span>
+<input class="block w-full rounded-xl border border-gray-200 bg-white p-4 pl-9 text-base text-slate-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-border-dark dark:bg-surface-dark dark:text-white dark:placeholder:text-text-secondary/50" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+</label>
+<label class="block">
+<span class="mb-2 block text-sm font-medium text-slate-700 dark:text-white">Proceeds from Asset Sales</span>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary">₦</span>
+<input class="block w-full rounded-xl border border-gray-200 bg-white p-4 pl-9 text-base text-slate-900 placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-border-dark dark:bg-surface-dark dark:text-white dark:placeholder:text-text-secondary/50" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+</label>
+</div>
+</section>
+<div class="mt-8 px-4 pb-4">
+<button class="flex w-full items-center justify-center rounded-xl bg-primary py-4 text-base font-bold text-white shadow-lg shadow-primary/25 transition-transform active:scale-[0.98]">
+            Compute Tax Liability
+        </button>
+</div>
+<nav class="fixed bottom-0 left-0 z-50 w-full border-t border-gray-100 bg-white dark:bg-background-dark dark:border-border-dark pb-safe pt-2">
+<div class="grid h-full grid-cols-4 mx-auto max-w-lg">
+<button class="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-surface-dark group" type="button">
+<span class="material-symbols-outlined mb-1 text-2xl text-gray-500 dark:text-gray-400 group-hover:text-primary dark:group-hover:text-primary">home</span>
+<span class="text-[10px] font-medium text-gray-500 dark:text-gray-400 group-hover:text-primary dark:group-hover:text-primary">Home</span>
+</button>
+<button class="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-surface-dark group" type="button">
+<span class="material-symbols-outlined mb-1 text-2xl text-primary dark:text-primary font-variation-FILL-1">calculate</span>
+<span class="text-[10px] font-medium text-primary dark:text-primary">Calculator</span>
+</button>
+<button class="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-surface-dark group" type="button">
+<span class="material-symbols-outlined mb-1 text-2xl text-gray-500 dark:text-gray-400 group-hover:text-primary dark:group-hover:text-primary">event</span>
+<span class="text-[10px] font-medium text-gray-500 dark:text-gray-400 group-hover:text-primary dark:group-hover:text-primary">Reminders</span>
+</button>
+<button class="inline-flex flex-col items-center justify-center px-5 hover:bg-gray-50 dark:hover:bg-surface-dark group" type="button">
+<span class="material-symbols-outlined mb-1 text-2xl text-gray-500 dark:text-gray-400 group-hover:text-primary dark:group-hover:text-primary">person</span>
+<span class="text-[10px] font-medium text-gray-500 dark:text-gray-400 group-hover:text-primary dark:group-hover:text-primary">Profile</span>
+</button>
+</div>
+</nav>
+</div>
+
+</body></html>

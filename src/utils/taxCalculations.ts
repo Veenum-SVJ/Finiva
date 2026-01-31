@@ -40,10 +40,6 @@ const CGT_THRESHOLD = 0; // No threshold, all gains taxable
 const CRA_FIXED_AMOUNT = 200000; // Fixed ₦200,000
 const CRA_PERCENTAGE = 20; // 20% of Annual Gross Income
 
-// Rent relief (2025 Tax Act)
-const RENT_RELIEF_RATE = 20; // 20% of annual rent
-const RENT_RELIEF_CAP = 500000; // Maximum ₦500,000 relief
-
 // Standard contribution rates (2025 Tax Act)
 const PENSION_RATE = 8; // 8% of basic salary
 const NHF_RATE = 2.5; // 2.5% of basic salary
@@ -75,19 +71,14 @@ export function calculatePIT(
   const totalCRA = CRA_FIXED_AMOUNT + craPercentageAmount;
 
   // Calculate additional reliefs
-  const pensionRelief = isEmployee 
-    ? (input as EmployeeInput).pensionContributions || 0 
+  const pensionRelief = isEmployee
+    ? (input as EmployeeInput).pensionContributions || 0
     : (input as SelfEmployedInput).pension || 0;
   const nhfRelief = input.nhf || 0;
   const nhisRelief = input.nhis || 0;
-  
-  // Rent relief with 2025 Act cap of ₦500,000
-  const calculatedRentRelief = (input.annualRent || 0) * (RENT_RELIEF_RATE / 100);
-  const rentRelief = Math.min(calculatedRentRelief, RENT_RELIEF_CAP);
-  const rentCapped = calculatedRentRelief > RENT_RELIEF_CAP;
 
   // Total deductions = CRA + Other Reliefs
-  const totalDeductions = totalCRA + pensionRelief + nhfRelief + nhisRelief + rentRelief;
+  const totalDeductions = totalCRA + pensionRelief + nhfRelief + nhisRelief;
   const taxableIncome = Math.max(0, grossIncome - totalDeductions);
 
   // Calculate tax by bands
@@ -126,23 +117,17 @@ export function calculatePIT(
 
   // Generate tax planning tips
   const taxPlanningTips: string[] = [];
-  
+
   if (pensionRelief < grossIncome * 0.08) {
     taxPlanningTips.push('Consider increasing pension contributions to 8% of salary for maximum relief');
   }
-  
+
   if (nhfRelief === 0) {
     taxPlanningTips.push('NHF contributions (2.5% of salary) are fully tax-deductible');
   }
-  
+
   if (nhisRelief === 0) {
     taxPlanningTips.push('NHIS contributions are fully tax-deductible');
-  }
-  
-  if (input.annualRent && rentCapped) {
-    taxPlanningTips.push('Your rent relief has been capped at ₦500,000 under the 2025 Tax Act');
-  } else if (input.annualRent && rentRelief === 0) {
-    taxPlanningTips.push('Claim 20% of your annual rent (up to ₦500,000) as tax relief');
   }
 
   if (taxableIncome > 800000 && totalDeductions < grossIncome * 0.15) {
@@ -166,8 +151,6 @@ export function calculatePIT(
       pension: pensionRelief,
       nhf: nhfRelief,
       nhis: nhisRelief,
-      rent: rentRelief,
-      rentCapped,
     },
     taxPlanningTips,
   };
@@ -189,10 +172,10 @@ export function calculateCIT(input: BusinessInput): CITResult {
   // Check if small business exemption applies (2025 Tax Act)
   // Revenue < ₦50-100M AND Assets < ₦250M = No CIT, No CGT, No Development Levy
   const totalAssets = input.totalAssets || 0;
-  const qualifiesForExemption = 
-    totalRevenue < SMALL_BUSINESS_REVENUE_THRESHOLD && 
+  const qualifiesForExemption =
+    totalRevenue < SMALL_BUSINESS_REVENUE_THRESHOLD &&
     totalAssets < SMALL_BUSINESS_ASSETS_THRESHOLD;
-  
+
   const isSmallBusiness = totalRevenue < SMALL_BUSINESS_REVENUE_THRESHOLD;
 
   let corporateTax = 0;

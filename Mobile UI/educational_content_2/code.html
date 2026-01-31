@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tax Knowledge Base</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#008751",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                        "surface-dark": "#1e2732",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden text-slate-900 dark:text-white">
+<div class="sticky top-0 z-50 flex items-center bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md p-4 pb-2 justify-between border-b border-gray-200 dark:border-gray-800">
+<div class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full active:bg-gray-200 dark:active:bg-gray-800 cursor-pointer">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center">Tax Knowledge Base</h2>
+<div class="flex w-10 items-center justify-end">
+</div>
+</div>
+<div class="px-4 pt-4 bg-background-light dark:bg-background-dark">
+<div class="relative">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-primary">search</span>
+</div>
+<input class="block w-full rounded-xl border-0 py-3 pl-10 pr-4 text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-gray-200 dark:ring-gray-700 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary bg-white dark:bg-surface-dark sm:text-sm sm:leading-6" placeholder="Search tax topics..." type="text"/>
+</div>
+</div>
+<div class="flex px-4 py-4 sticky top-[60px] z-40 bg-background-light dark:bg-background-dark">
+<div class="flex h-12 flex-1 items-center justify-center rounded-xl bg-gray-200 dark:bg-[#233348] p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-[#111822] has-[:checked]:shadow-sm text-slate-600 dark:text-[#92a9c9] has-[:checked]:text-primary dark:has-[:checked]:text-white text-sm font-semibold leading-normal transition-all">
+<span class="truncate">For Individuals</span>
+<input checked="" class="invisible w-0" name="tax-view" type="radio" value="For Individuals"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white dark:has-[:checked]:bg-[#111822] has-[:checked]:shadow-sm text-slate-600 dark:text-[#92a9c9] has-[:checked]:text-primary dark:has-[:checked]:text-white text-sm font-semibold leading-normal transition-all">
+<span class="truncate">For Businesses</span>
+<input class="invisible w-0" name="tax-view" type="radio" value="For Businesses"/>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-6">
+<h2 class="text-slate-900 dark:text-white tracking-tight text-xl font-bold leading-tight px-4 text-left">Did you know?</h2>
+<div class="flex w-full overflow-x-auto no-scrollbar px-4 pb-2">
+<div class="flex min-w-min flex-row items-start justify-start gap-3">
+<div class="flex flex-col justify-between w-64 h-32 p-4 rounded-xl bg-gradient-to-br from-primary to-[#004d2e] shadow-lg relative overflow-hidden shrink-0">
+<div class="absolute -right-4 -bottom-4 opacity-20">
+<span class="material-symbols-outlined text-[100px] text-white">calendar_month</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-white/80 text-sm">info</span>
+<span class="text-white/80 text-xs font-bold uppercase tracking-wider">Deadline</span>
+</div>
+<p class="text-white text-base font-semibold leading-snug z-10">PIT returns are due by March 31st of every year.</p>
+</div>
+<div class="flex flex-col justify-between w-64 h-32 p-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 shadow-sm shrink-0 relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 opacity-5 dark:opacity-10">
+<span class="material-symbols-outlined text-[100px] text-primary">percent</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">lightbulb</span>
+<span class="text-primary text-xs font-bold uppercase tracking-wider">Exemptions</span>
+</div>
+<p class="text-slate-800 dark:text-gray-100 text-base font-medium leading-snug z-10">Basic food items like bread and vegetables are 0% VAT.</p>
+</div>
+<div class="flex flex-col justify-between w-64 h-32 p-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-800 shadow-sm shrink-0 relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 opacity-5 dark:opacity-10">
+<span class="material-symbols-outlined text-[100px] text-primary">fingerprint</span>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">verified_user</span>
+<span class="text-primary text-xs font-bold uppercase tracking-wider">TIN</span>
+</div>
+<p class="text-slate-800 dark:text-gray-100 text-base font-medium leading-snug z-10">Every taxpayer must register for a unique Tax Identification Number.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col flex-1 pb-24">
+<div class="flex items-center justify-between px-4 pb-3 pt-2">
+<h2 class="text-slate-900 dark:text-white tracking-tight text-xl font-bold leading-tight">Tax Categories</h2>
+<button class="text-primary text-sm font-semibold">View All</button>
+</div>
+<div class="flex flex-col px-4 gap-4">
+<div class="group flex flex-col bg-surface-light dark:bg-surface-dark rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden transition-all duration-200 hover:border-primary/50">
+<div class="p-5">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-slate-900 dark:text-white">Personal Income Tax</h3>
+<span class="text-xs text-slate-500 dark:text-slate-400 font-medium">For Individuals</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold">7% - 24%</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                        Tax imposed on income earned by individuals, trustees, and executors. It applies to salary, wages, bonuses, and allowances.
+                    </p>
+<div class="flex flex-col gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">Calculated on a graduated scale based on income level.</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">Includes consolidated relief allowance of roughly 20%.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="group flex flex-col bg-surface-light dark:bg-surface-dark rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden transition-all duration-200 hover:border-primary/50">
+<div class="p-5">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-slate-900 dark:text-white">Value Added Tax</h3>
+<span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Consumption</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs font-bold">7.5%</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-0">
+                        A consumption tax placed on a product whenever value is added at each stage of the supply chain, from production to the point of sale.
+                    </p>
+<div class="flex items-center justify-center pt-3 mt-1 cursor-pointer">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-600">expand_more</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col bg-surface-light dark:bg-surface-dark rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden transition-all duration-200 hover:border-primary/50">
+<div class="p-5">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined">apartment</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-slate-900 dark:text-white">Corporate Income Tax</h3>
+<span class="text-xs text-slate-500 dark:text-slate-400 font-medium">For Companies</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs font-bold">0% - 30%</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-0">
+                        Tax imposed on the profits of registered companies. Small companies (turnover &lt; ₦25m) are exempt.
+                    </p>
+<div class="flex items-center justify-center pt-3 mt-1 cursor-pointer">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-600">expand_more</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col bg-surface-light dark:bg-surface-dark rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden transition-all duration-200 hover:border-primary/50">
+<div class="p-5">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center text-teal-600 dark:text-teal-400">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-slate-900 dark:text-white">Withholding Tax</h3>
+<span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Advance Payment</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 text-xs font-bold">5% - 10%</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-0">
+                        An advance payment of income tax deducted at source from specific transactions (e.g. rent, dividends). It is not a separate tax.
+                    </p>
+<div class="flex items-center justify-center pt-3 mt-1 cursor-pointer">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-600">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 w-full h-16 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur border-t border-gray-200 dark:border-gray-800 flex items-center justify-around z-50 px-2 pb-2">
+<div class="flex flex-col items-center justify-center w-16 h-full text-slate-400 dark:text-slate-500 hover:text-primary cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-medium mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center w-16 h-full text-slate-400 dark:text-slate-500 hover:text-primary cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">calculate</span>
+<span class="text-[10px] font-medium mt-1">Calc</span>
+</div>
+<div class="flex flex-col items-center justify-center w-16 h-full text-primary cursor-pointer">
+<span class="material-symbols-outlined text-[24px] fill-1">school</span>
+<span class="text-[10px] font-bold mt-1">Learn</span>
+</div>
+<div class="flex flex-col items-center justify-center w-16 h-full text-slate-400 dark:text-slate-500 hover:text-primary cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="text-[10px] font-medium mt-1">Reminders</span>
+</div>
+<div class="flex flex-col items-center justify-center w-16 h-full text-slate-400 dark:text-slate-500 hover:text-primary cursor-pointer">
+<span class="material-symbols-outlined text-[24px]">history</span>
+<span class="text-[10px] font-medium mt-1">History</span>
+</div>
+</div>
+</div>
+</body></html>

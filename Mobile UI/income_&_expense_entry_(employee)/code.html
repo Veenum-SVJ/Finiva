@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Income Details - Nigerian Tax Calculator</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#008751", // Nigerian Green
+              "primary-dark": "#006b3f", // Darker shade for hover/active states
+              "background-light": "#f8fdf9", // Very light green tint for light mode bg
+              "background-dark": "#0a1f14", // Dark green/black for dark mode bg
+              "surface-light": "#ffffff",
+              "surface-dark": "#132e21", // Dark green surface
+              "border-light": "#e2e8f0",
+              "border-dark": "#2d4a3b",
+              "text-secondary-light": "#64748b",
+              "text-secondary-dark": "#94a3b8",
+            },
+            fontFamily: {
+              "display": ["Public Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+      padding-bottom: 120px;}
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen flex flex-col antialiased selection:bg-primary/30">
+<header class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light dark:border-border-dark transition-colors duration-300">
+<div class="flex items-center justify-between px-4 py-3 max-w-lg mx-auto w-full">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors text-slate-900 dark:text-white group">
+<span class="material-symbols-outlined text-2xl group-active:scale-95 transition-transform">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight text-center flex-1 pr-10">Income Details</h1>
+</div>
+</header>
+<main class="flex-1 w-full max-w-lg mx-auto flex flex-col px-4 pt-4">
+<div class="mb-6">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base leading-relaxed">
+            Enter your annual income details below. We'll use this to calculate your tax liability accurately according to Nigerian tax laws.
+        </p>
+</div>
+<form class="space-y-8" onsubmit="event.preventDefault();">
+<section class="space-y-4">
+<div class="flex items-center gap-2 pb-2 border-b border-border-light dark:border-border-dark">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+<h3 class="text-lg font-bold">Earnings</h3>
+</div>
+<div class="relative group">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" for="gross-salary">Annual Gross Salary</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="text-slate-500 dark:text-slate-400 font-semibold">₦</span>
+</div>
+<input class="block w-full pl-10 pr-4 py-3.5 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm text-base" id="gross-salary" inputmode="decimal" placeholder="0.00" type="text" value="12,000,000"/>
+</div>
+</div>
+<div class="relative group">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" for="allowances">Total Allowances</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="text-slate-500 dark:text-slate-400 font-semibold">₦</span>
+</div>
+<input class="block w-full pl-10 pr-4 py-3.5 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm text-base" id="allowances" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+<p class="mt-1.5 text-xs text-text-secondary-light dark:text-text-secondary-dark">Includes Transport, Housing, and Meal allowances.</p>
+</div>
+<div class="relative group">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" for="bonuses">Bonuses &amp; Commissions</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="text-slate-500 dark:text-slate-400 font-semibold">₦</span>
+</div>
+<input class="block w-full pl-10 pr-4 py-3.5 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm text-base" id="bonuses" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<div class="flex items-center gap-2 pb-2 border-b border-border-light dark:border-border-dark pt-4">
+<span class="material-symbols-outlined text-primary">trending_down</span>
+<h3 class="text-lg font-bold">Deductions &amp; Expenses</h3>
+</div>
+<div class="relative group">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" for="pension">Pension Contribution</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="text-slate-500 dark:text-slate-400 font-semibold">₦</span>
+</div>
+<input class="block w-full pl-10 pr-4 py-3.5 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm text-base" id="pension" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+<p class="mt-1.5 text-xs text-text-secondary-light dark:text-text-secondary-dark">Typically 8% of Basic + Housing + Transport.</p>
+</div>
+<div class="relative group">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" for="nhf">NHF (National Housing Fund)</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="text-slate-500 dark:text-slate-400 font-semibold">₦</span>
+</div>
+<input class="block w-full pl-10 pr-4 py-3.5 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm text-base" id="nhf" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+<p class="mt-1.5 text-xs text-text-secondary-light dark:text-text-secondary-dark">Max 2.5% of basic salary.</p>
+</div>
+<div class="relative group">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" for="nhis">NHIS (Health Insurance)</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="text-slate-500 dark:text-slate-400 font-semibold">₦</span>
+</div>
+<input class="block w-full pl-10 pr-4 py-3.5 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm text-base" id="nhis" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+</div>
+<div class="relative group">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" for="rent">Annual Rent Paid</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="text-slate-500 dark:text-slate-400 font-semibold">₦</span>
+</div>
+<input class="block w-full pl-10 pr-4 py-3.5 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm text-base" id="rent" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+</div>
+<div class="relative group">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" for="life-assurance">Life Assurance Premium</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="text-slate-500 dark:text-slate-400 font-semibold">₦</span>
+</div>
+<input class="block w-full pl-10 pr-4 py-3.5 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm text-base" id="life-assurance" inputmode="decimal" placeholder="0.00" type="text"/>
+</div>
+</div>
+</section>
+</form>
+</main>
+<div class="fixed bottom-[88px] left-0 right-0 p-4 z-20 pointer-events-none">
+<div class="max-w-lg mx-auto">
+<button class="w-full pointer-events-auto flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold py-4 px-6 rounded-lg shadow-lg hover:shadow-primary/25 active:scale-[0.98] transition-all text-base">
+<span>Calculate Tax Liability</span>
+<span class="material-symbols-outlined text-xl">calculate</span>
+</button>
+</div>
+</div>
+<nav class="fixed bottom-0 left-0 right-0 bg-surface-light dark:bg-surface-dark border-t border-border-light dark:border-border-dark z-30 pb-safe">
+<div class="max-w-lg mx-auto flex justify-around items-center h-16">
+<a class="flex flex-col items-center justify-center w-full h-full text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors gap-1" href="#">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-primary gap-1" href="#">
+<span class="material-symbols-outlined text-2xl fill-1">calculate</span>
+<span class="text-[10px] font-medium">Calculator</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors gap-1" href="#">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+<span class="text-[10px] font-medium">Reminders</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors gap-1" href="#">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

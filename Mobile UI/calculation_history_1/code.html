@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Calculation History - Nigerian Tax Calculator</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#008751",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1c2632", // Slightly lighter than background-dark for cards
+                        "secondary-text-light": "#64748b",
+                        "secondary-text-dark": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"],
+                        "body": ["Public Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "md": "0.375rem", 
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }.no-scrollbar {
+            -ms-overflow-style: none;scrollbar-width: none;}
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark transition-colors duration-200 font-display">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-xl">
+<div class="sticky top-0 z-10 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<div class="flex flex-col gap-2 p-4 pb-2">
+<div class="flex items-center h-10 justify-end">
+<button class="flex items-center justify-end group active:scale-95 transition-transform">
+<span class="text-primary text-base font-semibold leading-normal tracking-[0.015em] shrink-0">Clear</span>
+</button>
+</div>
+<h1 class="text-slate-900 dark:text-white tracking-tight text-[32px] font-bold leading-tight">History</h1>
+</div>
+<div class="px-4 pb-3">
+<label class="flex flex-col w-full">
+<div class="relative flex w-full items-center rounded-xl h-10 bg-gray-200/50 dark:bg-surface-dark overflow-hidden transition-all focus-within:ring-2 focus-within:ring-primary/50">
+<div class="absolute left-3 text-gray-500 dark:text-gray-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full h-full bg-transparent border-none text-slate-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 pl-10 pr-4 text-[17px] font-normal focus:ring-0" placeholder="Search tax type or date" value=""/>
+</div>
+</label>
+</div>
+<div class="flex gap-2 px-4 pb-4 overflow-x-auto no-scrollbar items-center">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-4 shadow-sm active:scale-95 transition-transform">
+<span class="text-white text-sm font-medium leading-normal">All</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 px-4 active:scale-95 transition-transform">
+<span class="text-slate-700 dark:text-white text-sm font-medium leading-normal">PAYE</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 px-4 active:scale-95 transition-transform">
+<span class="text-slate-700 dark:text-white text-sm font-medium leading-normal">VAT</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 px-4 active:scale-95 transition-transform">
+<span class="text-slate-700 dark:text-white text-sm font-medium leading-normal">Company Tax</span>
+</button>
+</div>
+</div>
+<div class="flex-1 flex flex-col px-4 pt-2 pb-24 space-y-6">
+<div>
+<h3 class="text-secondary-text-light dark:text-secondary-text-dark text-xs font-semibold uppercase tracking-wider mb-3 ml-1">Today</h3>
+<div class="flex flex-col gap-3">
+<div class="group flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-gray-100 dark:border-transparent active:scale-[0.98] transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center rounded-lg bg-green-100 dark:bg-green-900/30 text-primary h-10 w-10 shrink-0">
+<span class="material-symbols-outlined text-[24px]">person</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-base font-semibold leading-tight">Personal Income Tax (PAYE)</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-xs mt-0.5">2:30 PM • Annual Gross: ₦ 2.4m</p>
+</div>
+</div>
+</div>
+<div class="flex justify-end items-end border-t border-gray-100 dark:border-gray-700/50 pt-3 mt-1">
+<div class="flex flex-col items-end">
+<span class="text-xs text-secondary-text-light dark:text-secondary-text-dark mb-0.5">Tax Payable</span>
+<p class="text-primary text-xl font-bold leading-none tracking-tight">₦ 45,200.00</p>
+</div>
+</div>
+</div>
+<div class="group flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-gray-100 dark:border-transparent active:scale-[0.98] transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center rounded-lg bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 h-10 w-10 shrink-0">
+<span class="material-symbols-outlined text-[24px]">shopping_cart</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-base font-semibold leading-tight">Value Added Tax (VAT)</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-xs mt-0.5">10:15 AM • Goods: ₦ 100k</p>
+</div>
+</div>
+</div>
+<div class="flex justify-end items-end border-t border-gray-100 dark:border-gray-700/50 pt-3 mt-1">
+<div class="flex flex-col items-end">
+<span class="text-xs text-secondary-text-light dark:text-secondary-text-dark mb-0.5">Tax Payable</span>
+<p class="text-primary text-xl font-bold leading-none tracking-tight">₦ 7,500.00</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-secondary-text-light dark:text-secondary-text-dark text-xs font-semibold uppercase tracking-wider mb-3 ml-1">Yesterday</h3>
+<div class="flex flex-col gap-3">
+<div class="group flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-gray-100 dark:border-transparent active:scale-[0.98] transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 h-10 w-10 shrink-0">
+<span class="material-symbols-outlined text-[24px]">business_center</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-base font-semibold leading-tight">Company Income Tax</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-xs mt-0.5">Oct 23 • Profit: ₦ 12.5m</p>
+</div>
+</div>
+</div>
+<div class="flex justify-end items-end border-t border-gray-100 dark:border-gray-700/50 pt-3 mt-1">
+<div class="flex flex-col items-end">
+<span class="text-xs text-secondary-text-light dark:text-secondary-text-dark mb-0.5">Tax Payable</span>
+<p class="text-primary text-xl font-bold leading-none tracking-tight">₦ 3,750,000.00</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-secondary-text-light dark:text-secondary-text-dark text-xs font-semibold uppercase tracking-wider mb-3 ml-1">Last Week</h3>
+<div class="flex flex-col gap-3">
+<div class="group flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-gray-100 dark:border-transparent active:scale-[0.98] transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center rounded-lg bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 h-10 w-10 shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-base font-semibold leading-tight">Stamp Duty</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-xs mt-0.5">Oct 18 • Value: ₦ 500k</p>
+</div>
+</div>
+</div>
+<div class="flex justify-end items-end border-t border-gray-100 dark:border-gray-700/50 pt-3 mt-1">
+<div class="flex flex-col items-end">
+<span class="text-xs text-secondary-text-light dark:text-secondary-text-dark mb-0.5">Tax Payable</span>
+<p class="text-primary text-xl font-bold leading-none tracking-tight">₦ 3,750.00</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 w-full max-w-md bg-surface-light dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 pb-safe pt-2 px-6 flex justify-between items-center z-20">
+<button class="flex flex-col items-center gap-1 p-2 text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">calculate</span>
+<span class="text-[10px] font-medium">Calculator</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px] font-bold">history</span>
+<span class="text-[10px] font-medium">History</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="text-[10px] font-medium">Reminders</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</div>
+</div>
+</body></html>

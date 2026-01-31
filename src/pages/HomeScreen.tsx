@@ -1,32 +1,38 @@
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Calculator, History, BookOpen, Settings } from 'lucide-react';
+import { Settings } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+
+// Import Custom Icons
+import CalculateIcon from '@/assets/icons/unblurimageai_Calculate_dark-removebg-preview.png';
+import HistoryIcon from '@/assets/icons/unblurimageai_History_dark-removebg-preview.png';
+import EducationIcon from '@/assets/icons/unblurimageai_Education-removebg-preview.png';
+// import ProfileIcon from '@/assets/icons/unblurimageai_Profile_dark-removebg-preview.png';
 
 const menuItems = [
   {
-    icon: Calculator,
+    iconSrc: CalculateIcon,
     label: 'Start Calculation',
     description: 'Calculate your tax',
     path: '/calculator',
     color: 'bg-primary/10 text-primary',
   },
   {
-    icon: History,
+    iconSrc: HistoryIcon,
     label: 'View Past Results',
     description: 'See your history',
     path: '/history',
     color: 'bg-secondary/10 text-secondary-foreground',
   },
   {
-    icon: BookOpen,
+    iconSrc: EducationIcon,
     label: 'Tax Education',
     description: 'Learn about taxes',
     path: '/education',
     color: 'bg-accent/10 text-accent-foreground',
   },
   {
-    icon: Settings,
+    icon: Settings, // Keep Lucide for now as no clear replacement
     label: 'Settings',
     description: 'App preferences',
     path: '/settings',
@@ -76,8 +82,12 @@ export default function HomeScreen() {
                       whileTap={{ scale: 0.95 }}
                       className="flex flex-col items-center text-center gap-4"
                     >
-                      <div className={`w-20 h-20 rounded-2xl ${item.color} flex items-center justify-center`}>
-                        <Icon className="w-10 h-10" />
+                      <div className={`w-20 h-20 rounded-2xl ${item.color} flex items-center justify-center overflow-hidden`}>
+                        {item.iconSrc ? (
+                            <img src={item.iconSrc} alt={item.label} className="w-12 h-12 object-contain" />
+                        ) : (
+                            Icon && <Icon className="w-10 h-10" />
+                        )}
                       </div>
                       <div>
                         <h3 className="text-xl font-semibold mb-1">{item.label}</h3>

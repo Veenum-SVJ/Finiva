@@ -1,18 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import { CountUp } from '@/components/ui/count-up';
 import {
   calculatePIT,
   calculateCIT,
@@ -20,18 +7,17 @@ import {
   calculateWHT,
   calculateCGT,
   formatNaira,
-  getTaxBandLabel,
 } from '@/utils/taxCalculations';
 import { saveCalculation } from '@/utils/storage';
-import { LEGAL_REFERENCES, getStateTaxInfo } from '@/utils/legalReferences';
 import { WHT_PAYMENT_TYPES, type TaxCalculationResult, type UserProfile } from '@/types/tax';
-import { ArrowLeft, Info, Save, CheckCircle2 } from 'lucide-react';
+
+// Icons
+// Icons
 
 export default function ResultsPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const [result, setResult] = useState<TaxCalculationResult | null>(null);
-  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     const data = location.state as Record<string, unknown>;
@@ -62,7 +48,6 @@ export default function ResultsPage() {
           pensionContributions: empData.pensionContributions,
           nhf: empData.nhf,
           nhis: empData.nhis,
-          annualRent: empData.annualRent,
         },
         true
       );
@@ -74,11 +59,9 @@ export default function ResultsPage() {
         {
           grossRevenue: selfData.grossRevenue,
           businessExpenses: selfData.businessExpenses,
-          annualRent: selfData.annualRent,
           nhf: selfData.nhf,
           nhis: selfData.nhis,
           pension: selfData.pension,
-          pensionContributions: 0,
         },
         false
       );
@@ -105,6 +88,9 @@ export default function ResultsPage() {
       // Calculate VAT
       const vatResult = calculateVAT(bizData.vatCollected, bizData.vatPaid);
       calculationResult.vat = vatResult;
+      // Note: VAT is usually separate from Income Tax liability in summary, but adding here for 'Total' or handling separately
+      // For this display, we might want to keep IT and VAT somewhat distinct or sum them. 
+      // The design shows "Total Tax Payable", likely inclusive if it's a holistic summary.
       if (vatResult.netVAT > 0) {
         totalTax += vatResult.netVAT;
       }
@@ -140,541 +126,297 @@ export default function ResultsPage() {
 
     calculationResult.totalTaxLiability = totalTax;
     setResult(calculationResult);
+
+    // Auto-save
+    saveCalculation(calculationResult);
+
   }, [location.state, navigate]);
 
-  const handleSave = () => {
-    if (result) {
-      saveCalculation(result);
-      setSaved(true);
-      setTimeout(() => setSaved(false), 3000);
-    }
-  };
-
-  if (!result) {
-    return null;
-  }
+  if (!result) return null;
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-8 max-w-5xl">
-        <div className="flex items-center justify-between mb-6">
-          <Button variant="ghost" onClick={() => navigate('/calculator')}>
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Calculator
-          </Button>
-          <Button onClick={handleSave} disabled={saved}>
-            {saved ? (
-              <>
-                <CheckCircle2 className="w-4 h-4 mr-2" />
-                Saved
-              </>
-            ) : (
-              <>
-                <Save className="w-4 h-4 mr-2" />
-                Save Calculation
-              </>
-            )}
-          </Button>
+    <div className="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col">
+      <div className="relative flex-1 w-full max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark overflow-x-hidden pb-32">
+
+        {/* Header */}
+        <div className="sticky top-0 z-50 flex items-center bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm p-4 pb-2 justify-between border-b border-gray-200 dark:border-white/5">
+          <button
+            onClick={() => navigate('/calculator')}
+            className="flex size-10 items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors"
+          >
+            <span className="material-symbols-outlined text-slate-900 dark:text-white text-[24px]">arrow_back</span>
+          </button>
+          <h2 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Tax Summary</h2>
+          <div className="flex w-12 items-center justify-end absolute right-4">
+            <button className="text-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0 hover:text-primary/80 transition-colors">
+              Export
+            </button>
+          </div>
         </div>
 
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground mb-2">Tax Calculation Results</h1>
-          <p className="text-muted-foreground">
-            Calculated on {new Date(result.calculatedAt).toLocaleDateString('en-NG', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })}
-          </p>
-        </div>
-
-        {/* Total Tax Summary */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Card className="mb-8 border-primary">
-            <CardHeader>
-              <CardTitle className="text-2xl">Total Tax Liability</CardTitle>
-              <CardDescription>Your total tax obligation for the year</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="text-4xl font-bold text-primary">
-                ₦<CountUp value={result.totalTaxLiability} duration={2} decimals={2} />
+        {/* Main Summary Card */}
+        <div className="p-4 w-full">
+          <div className="flex flex-col items-stretch justify-center rounded-2xl shadow-lg bg-gradient-to-br from-primary to-[#004d2e] overflow-hidden relative">
+            <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="flex w-full grow flex-col items-stretch justify-center gap-1 p-6 z-10">
+              <div className="flex justify-between items-start mb-2">
+                <p className="text-white/80 text-sm font-medium uppercase tracking-wider">Assessment</p>
+                <span className="inline-flex items-center rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-medium text-white">
+                  Generated
+                </span>
               </div>
-            </CardContent>
-          </Card>
-        </motion.div>
+              <div className="flex flex-col gap-1 my-2">
+                <p className="text-white/70 text-sm">Total Tax Payable</p>
+                <h1 className="text-white text-4xl font-extrabold tracking-tight leading-none">
+                  {formatNaira(result.totalTaxLiability)}
+                </h1>
+              </div>
+              <div className="mt-4 pt-4 border-t border-white/20 grid grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1">
+                  <p className="text-white/60 text-xs font-normal">State</p>
+                  <div className="flex items-center gap-1">
+                    <span className="material-symbols-outlined text-white/80 text-[16px]">location_on</span>
+                    <p className="text-white text-base font-bold">{result.state || 'Not set'}</p>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <p className="text-white/60 text-xs font-normal">Profile</p>
+                  <p className="text-white text-base font-bold capitalize">{(result.profile || 'employee').replace('-', ' ')}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        {/* Personal Income Tax */}
+        {/* Income & Reliefs (PIT) */}
         {result.pit && (
-          <Card className="mb-6">
-            <CardHeader>
-              <CardTitle>Personal Income Tax (PIT)</CardTitle>
-              <CardDescription>Breakdown of your personal income tax with CRA calculation</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {/* Section A: Tax Calculation Breakdown */}
-              <div>
-                <h3 className="text-lg font-bold mb-4 text-primary">A. Tax Calculation Breakdown</h3>
-                
-                {/* Step 1: Annual Gross Income */}
-                <div className="mb-4 p-4 bg-muted/50 rounded-lg">
-                  <p className="text-sm font-medium text-muted-foreground mb-1">Step 1: Annual Gross Income</p>
-                  <p className="text-2xl font-bold">{formatNaira(result.pit.grossIncome)}</p>
-                </div>
-
-                {/* Step 2: Consolidated Relief Allowance (CRA) Calculation */}
-                <div className="mb-4 p-4 bg-primary/5 border-2 border-primary/20 rounded-lg">
-                  <p className="text-sm font-bold text-primary mb-3">Step 2: Consolidated Relief Allowance (CRA) Calculation</p>
-                  <div className="space-y-2 ml-4">
-                    <div className="flex justify-between items-center">
-                      <p className="text-sm text-muted-foreground">• Fixed Relief:</p>
-                      <p className="font-semibold">{formatNaira(result.pit.cra.fixedAmount)}</p>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <p className="text-sm text-muted-foreground">• 20% of Gross Income:</p>
-                      <p className="font-semibold">{formatNaira(result.pit.cra.percentageAmount)}</p>
-                    </div>
-                    <Separator className="my-2" />
-                    <div className="flex justify-between items-center bg-primary/10 p-2 rounded">
-                      <p className="font-bold text-primary">Total CRA:</p>
-                      <p className="text-xl font-bold text-primary">{formatNaira(result.pit.cra.totalCRA)}</p>
-                    </div>
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-3 italic">
-                    Formula: CRA = ₦200,000 + (20% × Gross Income)
-                  </p>
-                </div>
-
-                {/* Step 3: Other Reliefs (if any) */}
-                {(result.pit.reliefs.pension > 0 || result.pit.reliefs.nhf > 0 || 
-                  result.pit.reliefs.nhis > 0 || result.pit.reliefs.rent > 0) && (
-                  <div className="mb-4 p-4 bg-muted/50 rounded-lg">
-                    <p className="text-sm font-medium text-muted-foreground mb-3">Additional Reliefs Applied:</p>
-                    <div className="space-y-2 ml-4">
-                      {result.pit.reliefs.pension > 0 && (
-                        <div className="flex justify-between items-center">
-                          <p className="text-sm">• Pension Contributions:</p>
-                          <p className="font-semibold">{formatNaira(result.pit.reliefs.pension)}</p>
-                        </div>
-                      )}
-                      {result.pit.reliefs.nhf > 0 && (
-                        <div className="flex justify-between items-center">
-                          <p className="text-sm">• NHF Contributions:</p>
-                          <p className="font-semibold">{formatNaira(result.pit.reliefs.nhf)}</p>
-                        </div>
-                      )}
-                      {result.pit.reliefs.nhis > 0 && (
-                        <div className="flex justify-between items-center">
-                          <p className="text-sm">• NHIS Contributions:</p>
-                          <p className="font-semibold">{formatNaira(result.pit.reliefs.nhis)}</p>
-                        </div>
-                      )}
-                      {result.pit.reliefs.rent > 0 && (
-                        <div className="flex justify-between items-center">
-                          <p className="text-sm">• Rent Relief (20% of rent, max ₦500k):</p>
-                          <p className="font-semibold">{formatNaira(result.pit.reliefs.rent)}</p>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-
-                {/* Step 4: Taxable Income */}
-                <div className="mb-4 p-4 bg-muted/50 rounded-lg">
-                  <p className="text-sm font-medium text-muted-foreground mb-1">Step 3: Taxable Income</p>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    (Gross Income - Total Deductions)
-                  </p>
-                  <p className="text-2xl font-bold text-primary">{formatNaira(result.pit.taxableIncome)}</p>
-                  <p className="text-xs text-muted-foreground mt-2">
-                    Total Deductions: {formatNaira(result.pit.totalDeductions)}
-                  </p>
-                </div>
-
-                {/* Step 5: Tax Payable */}
-                <div className="p-4 bg-primary/10 border-2 border-primary rounded-lg">
-                  <p className="text-sm font-medium text-muted-foreground mb-1">Step 4: Tax Payable</p>
-                  <p className="text-3xl font-bold text-primary">{formatNaira(result.pit.totalTax)}</p>
-                  <p className="text-sm text-muted-foreground mt-2">
-                    Monthly PAYE: {formatNaira(result.pit.monthlyTax)}
-                  </p>
-                </div>
-              </div>
-
-              <Separator />
-
-              {/* Section B: User Explanation */}
-              <div className="p-4 bg-accent/50 rounded-lg border-l-4 border-primary">
-                <h3 className="text-lg font-bold mb-3 text-primary">B. Understanding Your CRA Benefit</h3>
-                <p className="text-sm leading-relaxed">
-                  Your <strong>Consolidated Relief Allowance (CRA)</strong> of{' '}
-                  <strong className="text-primary">{formatNaira(result.pit.cra.totalCRA)}</strong> has been 
-                  deducted from your gross income. This reduces your taxable income from{' '}
-                  <strong>{formatNaira(result.pit.grossIncome)}</strong> to{' '}
-                  <strong className="text-primary">{formatNaira(result.pit.taxableIncome)}</strong>, 
-                  thereby lowering your overall tax liability.
-                </p>
-                <p className="text-xs text-muted-foreground mt-3 italic">
-                  The CRA is a mandatory relief under Nigerian PAYE rules, calculated as ₦200,000 plus 20% of your annual gross income.
-                </p>
-              </div>
-
-              <Separator />
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-sm text-muted-foreground">Monthly Net Pay</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.pit.monthlyNetPay)}</p>
-                </div>
-              </div>
-
-              <Separator />
-
-              <div>
-                <h4 className="font-semibold mb-3">Tax Bands Applied</h4>
-                <div className="space-y-2">
-                  {result.pit.taxBands.map((band, index) => (
-                    <div key={index} className="flex justify-between items-center p-3 bg-muted rounded-lg">
-                      <div>
-                        <p className="font-medium">{getTaxBandLabel(band.min, band.max)}</p>
-                        <p className="text-sm text-muted-foreground">Rate: {band.rate}%</p>
-                      </div>
-                      <p className="font-semibold">{formatNaira(band.amount)}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <Separator />
-
-              <div>
-                <h4 className="font-semibold mb-3">Reliefs Summary</h4>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 bg-primary/10 rounded-lg border border-primary/20">
-                    <p className="text-sm text-muted-foreground">CRA (Consolidated Relief)</p>
-                    <p className="font-bold text-primary">{formatNaira(result.pit.cra.totalCRA)}</p>
-                  </div>
-                  {result.pit.reliefs.pension > 0 && (
-                    <div className="p-3 bg-muted rounded-lg">
-                      <p className="text-sm text-muted-foreground">Pension</p>
-                      <p className="font-semibold">{formatNaira(result.pit.reliefs.pension)}</p>
-                    </div>
-                  )}
-                  {result.pit.reliefs.nhf > 0 && (
-                    <div className="p-3 bg-muted rounded-lg">
-                      <p className="text-sm text-muted-foreground">NHF</p>
-                      <p className="font-semibold">{formatNaira(result.pit.reliefs.nhf)}</p>
-                    </div>
-                  )}
-                  {result.pit.reliefs.nhis > 0 && (
-                    <div className="p-3 bg-muted rounded-lg">
-                      <p className="text-sm text-muted-foreground">NHIS</p>
-                      <p className="font-semibold">{formatNaira(result.pit.reliefs.nhis)}</p>
-                    </div>
-                  )}
-                  {result.pit.reliefs.rent > 0 && (
-                    <div className="p-3 bg-muted rounded-lg">
-                      <p className="text-sm text-muted-foreground">
-                        Rent Relief {result.pit.reliefs.rentCapped && '(Capped)'}
-                      </p>
-                      <p className="font-semibold">{formatNaira(result.pit.reliefs.rent)}</p>
-                      {result.pit.reliefs.rentCapped && (
-                        <p className="text-xs text-muted-foreground mt-1">
-                          Capped at ₦500,000 (2025 Tax Act)
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {result.pit.taxPlanningTips && result.pit.taxPlanningTips.length > 0 && (
-                <>
-                  <Separator />
+          <div>
+            <h3 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-5 pb-3 pt-2">Income & Reliefs</h3>
+            <div className="mx-4 overflow-hidden rounded-xl bg-white dark:bg-card border border-gray-200 dark:border-white/5">
+              <div className="divide-y divide-gray-200 dark:divide-white/5">
+                <div className="flex justify-between items-center gap-x-6 p-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
                   <div>
-                    <h4 className="font-semibold mb-3">💡 Tax Planning Tips</h4>
-                    <div className="space-y-2">
-                      {result.pit.taxPlanningTips.map((tip, index) => (
-                        <Alert key={index}>
-                          <AlertDescription>{tip}</AlertDescription>
-                        </Alert>
-                      ))}
-                    </div>
+                    <p className="text-slate-600 dark:text-text-secondary text-sm font-medium">Gross Income</p>
+                    <p className="text-[10px] text-slate-400 dark:text-text-secondary/60 mt-0.5">Total earnings</p>
                   </div>
-                </>
-              )}
-
-              <Accordion type="single" collapsible>
-                <AccordionItem value="legal">
-                  <AccordionTrigger>
-                    <div className="flex items-center gap-2">
-                      <Info className="w-4 h-4" />
-                      Legal References
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="space-y-3">
-                    <div className="p-3 bg-muted rounded-lg">
-                      <p className="font-semibold">{LEGAL_REFERENCES.PIT_EXEMPTION.title}</p>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        {LEGAL_REFERENCES.PIT_EXEMPTION.description}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-2">
-                        {LEGAL_REFERENCES.PIT_EXEMPTION.source} - {LEGAL_REFERENCES.PIT_EXEMPTION.section}
-                      </p>
-                    </div>
-                    <div className="p-3 bg-muted rounded-lg">
-                      <p className="font-semibold">{LEGAL_REFERENCES.PIT_BANDS.title}</p>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        {LEGAL_REFERENCES.PIT_BANDS.description}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-2">
-                        {LEGAL_REFERENCES.PIT_BANDS.source} - {LEGAL_REFERENCES.PIT_BANDS.section}
-                      </p>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Corporate Income Tax */}
-        {result.cit && (
-          <Card className="mb-6">
-            <CardHeader>
-              <CardTitle>Corporate Income Tax (CIT)</CardTitle>
-              <CardDescription>Breakdown of your corporate tax liability (2025 Tax Act)</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {result.cit.qualifiesForExemption && (
-                <Alert>
-                  <AlertDescription>
-                    <strong>✓ Small Business Exemption Applies</strong><br />
-                    Your business qualifies for full exemption from CIT, CGT, and Development Levy under the 2025 Tax Act 
-                    (revenue below ₦50-100M AND assets below ₦250M).
-                  </AlertDescription>
-                </Alert>
-              )}
-
-              {!result.cit.qualifiesForExemption && result.cit.isSmallBusiness && (
-                <Alert>
-                  <AlertDescription>
-                    <strong>Note:</strong> Your revenue is below ₦50M, but you may not qualify for full exemption 
-                    if your total assets exceed ₦250M. Both conditions must be met.
-                  </AlertDescription>
-                </Alert>
-              )}
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-sm text-muted-foreground">Total Revenue</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.cit.totalRevenue)}</p>
+                  <p className="text-slate-900 dark:text-white text-base font-semibold text-right tabular-nums">
+                    {formatNaira(result.pit.grossIncome)}
+                  </p>
                 </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Total Expenses</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.cit.totalExpenses)}</p>
+                <div className="flex justify-between items-center gap-x-6 p-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                  <div>
+                    <p className="text-slate-600 dark:text-text-secondary text-sm font-medium">Consolidated Relief</p>
+                    <p className="text-[10px] text-slate-400 dark:text-text-secondary/60 mt-0.5">20% + ₦200k</p>
+                  </div>
+                  <p className="text-green-600 dark:text-green-400 text-base font-normal text-right tabular-nums">
+                    - {formatNaira(result.pit.cra.totalCRA)}
+                  </p>
                 </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Taxable Profit</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.cit.taxableProfit)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Corporate Tax (30%)</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.cit.corporateTax)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Development Levy (4%)</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.cit.developmentLevy)}</p>
-                </div>
-                {result.cit.globalMinimumTopUp && result.cit.globalMinimumTopUp > 0 && (
-                  <>
+                {result.pit.totalDeductions - result.pit.cra.totalCRA > 0 && (
+                  <div className="flex justify-between items-center gap-x-6 p-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
                     <div>
-                      <p className="text-sm text-muted-foreground">Global Minimum Tax (15%)</p>
-                      <p className="text-lg font-semibold">{formatNaira(result.cit.globalMinimumTax || 0)}</p>
+                      <p className="text-slate-600 dark:text-text-secondary text-sm font-medium">Other Reliefs</p>
+                      <p className="text-[10px] text-slate-400 dark:text-text-secondary/60 mt-0.5">Pension, NHF, etc</p>
                     </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Top-Up Tax</p>
-                      <p className="text-lg font-semibold text-destructive">{formatNaira(result.cit.globalMinimumTopUp)}</p>
-                    </div>
-                  </>
+                    <p className="text-green-600 dark:text-green-400 text-base font-normal text-right tabular-nums">
+                      - {formatNaira(result.pit.totalDeductions - result.pit.cra.totalCRA)}
+                    </p>
+                  </div>
                 )}
-                <div className="col-span-2">
-                  <p className="text-sm text-muted-foreground">Total CIT</p>
-                  <p className="text-2xl font-bold text-primary">{formatNaira(result.cit.totalTax)}</p>
-                </div>
               </div>
-
-              {result.cit.globalMinimumTopUp && result.cit.globalMinimumTopUp > 0 && (
-                <Alert>
-                  <AlertDescription>
-                    <strong>Global Minimum Tax Applied:</strong> As part of a multinational group, 
-                    your effective tax rate was below 15%. A top-up tax of {formatNaira(result.cit.globalMinimumTopUp)} 
-                    has been applied to meet the global minimum standard.
-                  </AlertDescription>
-                </Alert>
-              )}
-
-              <Accordion type="single" collapsible>
-                <AccordionItem value="legal">
-                  <AccordionTrigger>
-                    <div className="flex items-center gap-2">
-                      <Info className="w-4 h-4" />
-                      Legal References
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="space-y-3">
-                    <div className="p-3 bg-muted rounded-lg">
-                      <p className="font-semibold">{LEGAL_REFERENCES.CIT_RATE.title}</p>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        {LEGAL_REFERENCES.CIT_RATE.description}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-2">
-                        {LEGAL_REFERENCES.CIT_RATE.source} - {LEGAL_REFERENCES.CIT_RATE.section}
-                      </p>
-                    </div>
-                    <div className="p-3 bg-muted rounded-lg">
-                      <p className="font-semibold">{LEGAL_REFERENCES.DEVELOPMENT_LEVY.title}</p>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        {LEGAL_REFERENCES.DEVELOPMENT_LEVY.description}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-2">
-                        {LEGAL_REFERENCES.DEVELOPMENT_LEVY.source} - {LEGAL_REFERENCES.DEVELOPMENT_LEVY.section}
-                      </p>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </CardContent>
-          </Card>
+              <div className="bg-primary/10 p-4 flex justify-between items-center border-t border-gray-200 dark:border-white/5">
+                <p className="text-primary text-sm font-bold uppercase tracking-wider">Chargeable Income</p>
+                <p className="text-slate-900 dark:text-white text-lg font-bold tabular-nums">
+                  {formatNaira(result.pit.taxableIncome)}
+                </p>
+              </div>
+            </div>
+          </div>
         )}
 
-        {/* VAT */}
-        {result.vat && (
-          <Card className="mb-6">
-            <CardHeader>
-              <CardTitle>Value Added Tax (VAT)</CardTitle>
-              <CardDescription>Your VAT position for the period</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-3 gap-4">
-                <div>
-                  <p className="text-sm text-muted-foreground">Output VAT</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.vat.outputVAT)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Input VAT</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.vat.inputVAT)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Net VAT</p>
-                  <p className="text-lg font-semibold text-primary">{formatNaira(Math.abs(result.vat.netVAT))}</p>
-                </div>
+        {/* Tax Breakdown (PIT) */}
+        {result.pit && (
+          <div className="mt-6">
+            <div className="flex items-center justify-between px-5 pb-3 pt-2">
+              <h3 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Tax Breakdown</h3>
+              <span className="material-symbols-outlined text-slate-500 dark:text-text-secondary cursor-pointer hover:text-slate-900 dark:hover:text-white text-[20px]">info</span>
+            </div>
+            <div className="mx-4 rounded-xl bg-white dark:bg-card border border-gray-200 dark:border-white/5 overflow-hidden">
+              <div className="grid grid-cols-12 gap-2 p-3 bg-gray-50 dark:bg-white/5 text-[10px] uppercase font-bold text-slate-500 dark:text-text-secondary tracking-wider border-b border-gray-200 dark:border-white/5">
+                <div className="col-span-6">Tax Band</div>
+                <div className="col-span-2 text-center">Rate</div>
+                <div className="col-span-4 text-right">Tax</div>
               </div>
-
-              {result.vat.isRefundable ? (
-                <Alert>
-                  <AlertDescription>
-                    Your input VAT exceeds output VAT. You may be eligible for a refund of {formatNaira(Math.abs(result.vat.netVAT))}.
-                  </AlertDescription>
-                </Alert>
-              ) : (
-                <Alert>
-                  <AlertDescription>
-                    You owe {formatNaira(result.vat.netVAT)} in VAT for this period.
-                  </AlertDescription>
-                </Alert>
-              )}
-            </CardContent>
-          </Card>
-        )}
-
-        {/* WHT */}
-        {result.wht && result.wht.length > 0 && (
-          <Card className="mb-6">
-            <CardHeader>
-              <CardTitle>Withholding Tax (WHT)</CardTitle>
-              <CardDescription>WHT deductions on payments</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {result.wht.map((wht, index) => (
-                  <div key={index} className="flex justify-between items-center p-3 bg-muted rounded-lg">
-                    <div>
-                      <p className="font-medium">{wht.paymentType}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {formatNaira(wht.amount)} @ {wht.rate}%
+              <div className="flex flex-col divide-y divide-gray-200 dark:divide-white/5">
+                {result.pit.taxBands.map((band, index) => (
+                  <div key={index} className="grid grid-cols-12 gap-2 p-4 items-center">
+                    <div className="col-span-6">
+                      <p className="text-slate-900 dark:text-white text-sm font-medium">
+                        {band.max ? `Next ${formatNaira(band.max - band.min)}` : 'Balance'}
                       </p>
                     </div>
-                    <p className="font-semibold">{formatNaira(wht.whtAmount)}</p>
+                    <div className="col-span-2 text-center">
+                      <span className="inline-flex items-center rounded bg-gray-100 dark:bg-white/5 px-2 py-1 text-xs font-medium text-slate-600 dark:text-text-secondary ring-1 ring-inset ring-gray-200 dark:ring-white/10">
+                        {band.rate}%
+                      </span>
+                    </div>
+                    <div className="col-span-4 text-right">
+                      <p className="text-slate-900 dark:text-white text-sm tabular-nums">{formatNaira(band.amount)}</p>
+                    </div>
                   </div>
                 ))}
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         )}
 
-        {/* CGT */}
-        {result.cgt && (
-          <Card className="mb-6">
-            <CardHeader>
-              <CardTitle>Capital Gains Tax (CGT)</CardTitle>
-              <CardDescription>Tax on capital gains from asset disposal</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-sm text-muted-foreground">Purchase Price</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.cgt.purchasePrice)}</p>
+        {/* VAT Position (Business) */}
+        {result.vat && (
+          <div className="mt-6">
+            <div className="flex items-center justify-between px-5 pb-3 pt-2">
+              <h3 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">VAT Position</h3>
+              <span className="bg-primary/20 text-primary text-[10px] font-bold px-2 py-1 rounded">BUSINESS</span>
+            </div>
+            <div className="mx-4 overflow-hidden rounded-xl bg-white dark:bg-card border border-gray-200 dark:border-white/5">
+              <div className="flex justify-between gap-x-6 px-4 py-3 border-b border-gray-200 dark:border-white/5">
+                <p className="text-slate-600 dark:text-text-secondary text-sm font-normal">Total Sales</p>
+                <p className="text-slate-900 dark:text-white text-sm font-normal text-right tabular-nums">
+                  {formatNaira(result.cit?.totalRevenue || 0)}
+                </p>
+              </div>
+              <div className="flex flex-col gap-0">
+                <div className="flex justify-between items-center gap-x-6 px-4 py-3 border-b border-gray-200 dark:border-white/5 bg-gray-50/[0.5] dark:bg-white/[0.02]">
+                  <div className="flex items-center gap-2">
+                    <span className="material-symbols-outlined text-red-500 dark:text-red-400 text-[16px]">arrow_outward</span>
+                    <p className="text-slate-600 dark:text-text-secondary text-sm">Output VAT</p>
+                  </div>
+                  <p className="text-slate-900 dark:text-white text-sm font-medium text-right tabular-nums">{formatNaira(result.vat.outputVAT)}</p>
                 </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Sale Price</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.cgt.salePrice)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Improvements</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.cgt.improvements)}</p>
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Capital Gain</p>
-                  <p className="text-lg font-semibold">{formatNaira(result.cgt.capitalGain)}</p>
+                <div className="flex justify-between items-center gap-x-6 px-4 py-3 border-b border-gray-200 dark:border-white/5 bg-gray-50/[0.5] dark:bg-white/[0.02]">
+                  <div className="flex items-center gap-2">
+                    <span className="material-symbols-outlined text-green-600 dark:text-green-400 text-[16px]">arrow_downward</span>
+                    <p className="text-slate-600 dark:text-text-secondary text-sm">Input VAT</p>
+                  </div>
+                  <p className="text-slate-900 dark:text-white text-sm font-medium text-right tabular-nums">- {formatNaira(result.vat.inputVAT)}</p>
                 </div>
               </div>
-
-              <div className="p-4 bg-primary/10 rounded-lg">
-                <p className="text-sm text-muted-foreground">CGT Due (30%)</p>
-                <p className="text-2xl font-bold text-primary">{formatNaira(result.cgt.cgtAmount)}</p>
+              <div className="bg-primary/5 p-4 flex justify-between items-center">
+                <p className="text-slate-900 dark:text-white text-sm font-bold">Net VAT Payable</p>
+                <p className="text-slate-900 dark:text-white text-base font-bold tabular-nums">{formatNaira(result.vat.netVAT)}</p>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         )}
 
-        {/* State Information */}
-        <Card className="mb-6">
-          <CardHeader>
-            <CardTitle>State-Specific Information</CardTitle>
-            <CardDescription>{result.state} State</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Alert>
-              <Info className="w-4 h-4" />
-              <AlertDescription>{getStateTaxInfo(result.state)}</AlertDescription>
-            </Alert>
-          </CardContent>
-        </Card>
+        <div className="h-8"></div>
 
-        {/* Actions */}
-        <div className="flex justify-center gap-4">
-          <Button variant="outline" onClick={() => navigate('/calculator')}>
-            New Calculation
-          </Button>
-          <Button onClick={() => navigate('/history')}>
-            View History
-          </Button>
+        {/* Buttons */}
+        <div className="w-full p-4 mb-4">
+          <div className="flex gap-4 max-w-md mx-auto">
+            <button
+              onClick={async () => {
+                if (navigator.share) {
+                  try {
+                    await navigator.share({
+                      title: 'Tax Calculation Summary',
+                      text: `My tax calculation: ${formatNaira(result.totalTaxLiability)} total tax payable for ${result.state} as ${result.profile}.`,
+                      url: window.location.href,
+                    });
+                  } catch (err) {
+                    console.log('Share cancelled');
+                  }
+                } else {
+                  // Fallback: copy to clipboard
+                  const text = `Tax Summary\n\nTotal Tax Payable: ${formatNaira(result.totalTaxLiability)}\nState: ${result.state}\nProfile: ${result.profile}\n\nCalculated with Finiva Tax Calculator`;
+                  navigator.clipboard.writeText(text);
+                  alert('Summary copied to clipboard!');
+                }
+              }}
+              className="flex-1 bg-white dark:bg-card hover:bg-gray-50 dark:hover:bg-white/10 text-slate-900 dark:text-white font-bold py-3 px-4 rounded-xl border border-gray-200 dark:border-white/10 transition-all flex items-center justify-center gap-2 shadow-sm active:scale-95"
+            >
+              <span className="material-symbols-outlined text-[20px]">share</span>
+              Share
+            </button>
+            <button
+              onClick={() => {
+                // Generate a simple text-based summary for download
+                const content = `
+FINIVA TAX CALCULATION SUMMARY
+================================
+
+Generated: ${new Date().toLocaleDateString()}
+
+TOTAL TAX PAYABLE: ${formatNaira(result.totalTaxLiability)}
+
+Details:
+- State: ${result.state}
+- Profile: ${result.profile?.replace('-', ' ')}
+
+${result.pit ? `PERSONAL INCOME TAX (PIT)
+- Gross Income: ${formatNaira(result.pit.grossIncome)}
+- Total Deductions: ${formatNaira(result.pit.totalDeductions)}
+- Taxable Income: ${formatNaira(result.pit.taxableIncome)}
+- Tax Amount: ${formatNaira(result.pit.totalTax)}
+` : ''}
+${result.cit ? `CORPORATE INCOME TAX (CIT)
+- Total Revenue: ${formatNaira(result.cit.totalRevenue)}
+- Taxable Profit: ${formatNaira(result.cit.taxableProfit)}
+- Tax Amount: ${formatNaira(result.cit.totalTax)}
+` : ''}
+${result.vat ? `VALUE ADDED TAX (VAT)
+- Output VAT: ${formatNaira(result.vat.outputVAT)}
+- Input VAT: ${formatNaira(result.vat.inputVAT)}
+- Net VAT: ${formatNaira(result.vat.netVAT)}
+` : ''}
+================================
+Calculated with Finiva Tax Calculator
+                `.trim();
+
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `tax_summary_${new Date().toISOString().split('T')[0]}.txt`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+              }}
+              className="flex-[2] bg-primary hover:bg-primary/90 text-white font-bold py-3 px-4 rounded-xl shadow-[0_0_15px_rgba(0,135,81,0.3)] transition-all flex items-center justify-center gap-2 active:scale-95"
+            >
+              <span className="material-symbols-outlined text-[20px]">download</span>
+              Download PDF
+            </button>
+          </div>
         </div>
+
       </div>
+
+      {/* Bottom Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark/95 backdrop-blur-md border-t border-gray-200 dark:border-white/5 z-50">
+        <div className="flex justify-between items-center px-2 py-3 pb-6">
+          <button className="flex flex-col items-center gap-1 p-2 min-w-[60px] text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors" onClick={() => navigate('/home')}>
+            <span className="material-symbols-outlined text-[24px]">home</span>
+            <span className="text-[10px] font-medium">Home</span>
+          </button>
+          <button className="flex flex-col items-center gap-1 p-2 min-w-[60px] text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors" onClick={() => navigate('/calculator')}>
+            <span className="material-symbols-outlined text-[24px]">calculate</span>
+            <span className="text-[10px] font-medium">Tax</span>
+          </button>
+          <button className="flex flex-col items-center gap-1 p-2 min-w-[60px] text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors" onClick={() => navigate('/history')}>
+            <span className="material-symbols-outlined text-[24px]">history</span>
+            <span className="text-[10px] font-medium">History</span>
+          </button>
+          <button className="flex flex-col items-center gap-1 p-2 min-w-[60px] text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors" onClick={() => navigate('/reminders')}>
+            <span className="material-symbols-outlined text-[24px]">notifications</span>
+            <span className="text-[10px] font-medium">Reminders</span>
+          </button>
+          <button className="flex flex-col items-center gap-1 p-2 min-w-[60px] text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors" onClick={() => navigate('/education')}>
+            <span className="material-symbols-outlined text-[24px]">school</span>
+            <span className="text-[10px] font-medium">Resources</span>
+          </button>
+        </div>
+      </nav>
     </div>
   );
 }

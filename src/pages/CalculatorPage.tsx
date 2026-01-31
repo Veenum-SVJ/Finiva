@@ -1,34 +1,22 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { getSettings } from '@/utils/storage';
+import { type UserProfile, type NigerianState } from '@/types/tax';
+import { MobileMoneyInput } from '@/components/ui/mobile-money-input';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Separator } from '@/components/ui/separator';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { EarningsInput } from '@/components/ui/earnings-input';
-import { getSettings, saveUserProfile, saveUserState } from '@/utils/storage';
-import { WHT_PAYMENT_TYPES, NIGERIAN_STATES, type UserProfile, type NigerianState, type WHTInput } from '@/types/tax';
-import { ArrowLeft, Plus, Trash2, AlertCircle } from 'lucide-react';
+
+// Icons
+// Icons
+// Icons
 
 export default function CalculatorPage() {
   const navigate = useNavigate();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [state, setState] = useState<NigerianState | null>(null);
 
-  // Handlers for profile and state changes
-  const handleProfileChange = (newProfile: UserProfile) => {
-    setProfile(newProfile);
-    saveUserProfile(newProfile);
-  };
-
-  const handleStateChange = (newState: NigerianState) => {
-    setState(newState);
-    saveUserState(newState);
-  };
-
   // Employee/Self-employed fields
+  const [incomeFrequency, setIncomeFrequency] = useState<'Annual' | 'Monthly' | 'Daily'>('Annual');
+  const [workDays, setWorkDays] = useState('20');
   const [annualSalary, setAnnualSalary] = useState('');
   const [allowances, setAllowances] = useState('');
   const [bonuses, setBonuses] = useState('');
@@ -37,7 +25,6 @@ export default function CalculatorPage() {
   const [pensionContributions, setPensionContributions] = useState('');
   const [nhf, setNhf] = useState('');
   const [nhis, setNhis] = useState('');
-  const [annualRent, setAnnualRent] = useState('');
 
   // Business/Corporation fields
   const [totalRevenue, setTotalRevenue] = useState('');
@@ -45,41 +32,21 @@ export default function CalculatorPage() {
   const [operatingExpenses, setOperatingExpenses] = useState('');
   const [capitalSpending, setCapitalSpending] = useState('');
   const [assetSales, setAssetSales] = useState('');
-  const [debtInterest, setDebtInterest] = useState('');
   const [vatCollected, setVatCollected] = useState('');
   const [vatPaid, setVatPaid] = useState('');
   const [totalAssets, setTotalAssets] = useState('');
-  const [isGlobalGroup, setIsGlobalGroup] = useState(false);
-  const [globalRevenue, setGlobalRevenue] = useState('');
-
-  // WHT fields
-  const [whtEntries, setWhtEntries] = useState<WHTInput[]>([]);
-
-  // CGT fields
-  const [includeCGT, setIncludeCGT] = useState(false);
-  const [assetPurchasePrice, setAssetPurchasePrice] = useState('');
-  const [assetSalePrice, setAssetSalePrice] = useState('');
-  const [improvementCosts, setImprovementCosts] = useState('');
 
   useEffect(() => {
     const settings = getSettings();
-    // Load profile and state if available, but don't redirect
     if (settings.profile) setProfile(settings.profile);
     if (settings.state) setState(settings.state);
   }, []);
 
-  const addWHTEntry = () => {
-    setWhtEntries([...whtEntries, { paymentType: '', amount: 0 }]);
-  };
-
-  const removeWHTEntry = (index: number) => {
-    setWhtEntries(whtEntries.filter((_, i) => i !== index));
-  };
-
-  const updateWHTEntry = (index: number, field: keyof WHTInput, value: string | number) => {
-    const updated = [...whtEntries];
-    updated[index] = { ...updated[index], [field]: value };
-    setWhtEntries(updated);
+  const getAnnualizedValue = (val: string) => {
+    const num = Number.parseFloat(val) || 0;
+    if (incomeFrequency === 'Monthly') return num * 12;
+    if (incomeFrequency === 'Daily') return num * (Number.parseFloat(workDays) || 20) * 12;
+    return num;
   };
 
   const handleCalculate = () => {
@@ -90,48 +57,31 @@ export default function CalculatorPage() {
 
     if (profile === 'employee') {
       data.employee = {
-        annualSalary: Number.parseFloat(annualSalary) || 0,
-        allowances: Number.parseFloat(allowances) || 0,
-        bonuses: Number.parseFloat(bonuses) || 0,
+        annualSalary: getAnnualizedValue(annualSalary),
+        allowances: Number.parseFloat(allowances) || 0, // Usually annual
+        bonuses: Number.parseFloat(bonuses) || 0, // Usually annual
         pensionContributions: Number.parseFloat(pensionContributions) || 0,
         nhf: Number.parseFloat(nhf) || 0,
         nhis: Number.parseFloat(nhis) || 0,
-        annualRent: Number.parseFloat(annualRent) || 0,
       };
     } else if (profile === 'self-employed') {
       data.selfEmployed = {
-        grossRevenue: Number.parseFloat(grossRevenue) || 0,
+        grossRevenue: getAnnualizedValue(grossRevenue),
         businessExpenses: Number.parseFloat(businessExpenses) || 0,
-        annualRent: Number.parseFloat(annualRent) || 0,
         nhf: Number.parseFloat(nhf) || 0,
         nhis: Number.parseFloat(nhis) || 0,
         pension: Number.parseFloat(pensionContributions) || 0,
       };
     } else if (profile === 'small-business' || profile === 'corporation') {
       data.business = {
-        totalRevenue: Number.parseFloat(totalRevenue) || 0,
-        costOfSales: Number.parseFloat(costOfSales) || 0,
-        operatingExpenses: Number.parseFloat(operatingExpenses) || 0,
+        totalRevenue: getAnnualizedValue(totalRevenue),
+        costOfSales: getAnnualizedValue(costOfSales),
+        operatingExpenses: getAnnualizedValue(operatingExpenses),
         capitalSpending: Number.parseFloat(capitalSpending) || 0,
         assetSales: Number.parseFloat(assetSales) || 0,
-        debtInterest: Number.parseFloat(debtInterest) || 0,
-        vatCollected: Number.parseFloat(vatCollected) || 0,
-        vatPaid: Number.parseFloat(vatPaid) || 0,
+        vatCollected: getAnnualizedValue(vatCollected),
+        vatPaid: getAnnualizedValue(vatPaid),
         totalAssets: Number.parseFloat(totalAssets) || 0,
-        isGlobalGroup: isGlobalGroup,
-        globalRevenue: Number.parseFloat(globalRevenue) || 0,
-      };
-    }
-
-    if (whtEntries.length > 0) {
-      data.wht = whtEntries;
-    }
-
-    if (includeCGT) {
-      data.cgt = {
-        assetPurchasePrice: Number.parseFloat(assetPurchasePrice) || 0,
-        assetSalePrice: Number.parseFloat(assetSalePrice) || 0,
-        improvementCosts: Number.parseFloat(improvementCosts) || 0,
       };
     }
 
@@ -139,494 +89,354 @@ export default function CalculatorPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
-        <Button variant="ghost" onClick={() => navigate('/home')} className="mb-6">
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Home
-        </Button>
+    <div className="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen flex flex-col antialiased selection:bg-primary/30">
 
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground mb-2">Finiva Tax Calculator</h1>
-          <p className="text-muted-foreground">
-            Enter your information to calculate your tax liability
+      {/* Header */}
+      <header className="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+        <div className="flex items-center justify-between px-4 py-3 max-w-lg mx-auto w-full">
+          <button
+            onClick={() => navigate('/state')}
+            className="flex items-center justify-center p-2 rounded-full hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors text-slate-900 dark:text-white group"
+          >
+            <span className="material-symbols-outlined text-2xl group-active:scale-95 transition-transform">arrow_back_ios_new</span>
+          </button>
+          <h1 className="text-lg font-bold tracking-tight text-center flex-1 pr-10">Income Details</h1>
+        </div>
+      </header>
+
+      <main className="flex-1 w-full max-w-lg mx-auto flex flex-col px-4 pt-4 pb-44">
+        <div className="mb-6">
+          <p className="text-slate-600 dark:text-gray-400 text-base leading-relaxed">
+            Enter your income details below. We'll use this to calculate your tax liability accurately according to Nigerian tax laws.
           </p>
         </div>
 
-        {/* Profile and State Selection */}
-        <Card className="mb-6">
-          <CardHeader>
-            <CardTitle>Your Profile</CardTitle>
-            <CardDescription>Select your taxpayer profile and state</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="profile">Taxpayer Profile</Label>
-                <Select 
-                  value={profile || ''} 
-                  onValueChange={(value) => handleProfileChange(value as UserProfile)}
-                >
-                  <SelectTrigger id="profile">
-                    <SelectValue placeholder="Select your profile" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="employee">Employee</SelectItem>
-                    <SelectItem value="self-employed">Self Employed</SelectItem>
-                    <SelectItem value="small-business">Small Business</SelectItem>
-                    <SelectItem value="corporation">Corporation</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <Label htmlFor="state">State of Residence</Label>
-                <Select 
-                  value={state || ''} 
-                  onValueChange={(value) => handleStateChange(value as NigerianState)}
-                >
-                  <SelectTrigger id="state">
-                    <SelectValue placeholder="Select your state" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {NIGERIAN_STATES.map((stateName) => (
-                      <SelectItem key={stateName} value={stateName}>
-                        {stateName}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-            {(!profile || !state) && (
-              <Alert>
-                <AlertCircle className="h-4 w-4" />
-                <AlertDescription>
-                  Please select both your profile and state to continue
-                </AlertDescription>
-              </Alert>
-            )}
-          </CardContent>
-        </Card>
+        <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
 
-        {/* Employee Form */}
-        {profile === 'employee' && (
-          <Card className="mb-6">
-            <CardHeader>
-              <CardTitle>Income Information</CardTitle>
-              <CardDescription>Enter your annual income and deductions with flexible calculation modes</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <EarningsInput
-                label="Annual Salary"
-                value={annualSalary}
-                onChange={setAnnualSalary}
-                id="annualSalary"
-                helpText="Your base salary. Choose annual, monthly, or daily calculation mode."
-              />
-              
-              <Separator />
-              
-              <EarningsInput
-                label="Allowances"
-                value={allowances}
-                onChange={setAllowances}
-                id="allowances"
-                helpText="Housing, transport, and other allowances. These are taxable."
-              />
-              
-              <Separator />
-              
-              <EarningsInput
-                label="Bonuses"
-                value={bonuses}
-                onChange={setBonuses}
-                id="bonuses"
-                helpText="Annual bonuses, 13th month salary, performance bonuses, etc."
-              />
-              
-              <Separator />
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
-                <div>
-                  <Label htmlFor="pensionContributions">Pension Contributions (₦)</Label>
-                  <Input
-                    id="pensionContributions"
-                    type="number"
-                    value={pensionContributions}
-                    onChange={(e) => setPensionContributions(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="nhf">NHF Contributions (₦)</Label>
-                  <Input
-                    id="nhf"
-                    type="number"
-                    value={nhf}
-                    onChange={(e) => setNhf(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="nhis">NHIS Contributions (₦)</Label>
-                  <Input
-                    id="nhis"
-                    type="number"
-                    value={nhis}
-                    onChange={(e) => setNhis(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="annualRent">Annual Rent (₦)</Label>
-                  <Input
-                    id="annualRent"
-                    type="number"
-                    value={annualRent}
-                    onChange={(e) => setAnnualRent(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Self-Employed Form */}
-        {profile === 'self-employed' && (
-          <Card className="mb-6">
-            <CardHeader>
-              <CardTitle>Business Information</CardTitle>
-              <CardDescription>Enter your business income and expenses with flexible calculation modes</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <EarningsInput
-                label="Gross Revenue"
-                value={grossRevenue}
-                onChange={setGrossRevenue}
-                id="grossRevenue"
-                helpText="Total income from your business before expenses. Choose annual, monthly, or daily calculation mode."
-              />
-              
-              <Separator />
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="businessExpenses">Business Expenses (₦)</Label>
-                  <Input
-                    id="businessExpenses"
-                    type="number"
-                    value={businessExpenses}
-                    onChange={(e) => setBusinessExpenses(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="pensionContributions">Pension Contributions (₦)</Label>
-                  <Input
-                    id="pensionContributions"
-                    type="number"
-                    value={pensionContributions}
-                    onChange={(e) => setPensionContributions(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="nhf">NHF Contributions (₦)</Label>
-                  <Input
-                    id="nhf"
-                    type="number"
-                    value={nhf}
-                    onChange={(e) => setNhf(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="nhis">NHIS Contributions (₦)</Label>
-                  <Input
-                    id="nhis"
-                    type="number"
-                    value={nhis}
-                    onChange={(e) => setNhis(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="annualRent">Annual Rent (₦)</Label>
-                  <Input
-                    id="annualRent"
-                    type="number"
-                    value={annualRent}
-                    onChange={(e) => setAnnualRent(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Business/Corporation Form */}
-        {(profile === 'small-business' || profile === 'corporation') && (
-          <Card className="mb-6">
-            <CardHeader>
-              <CardTitle>Business Financials</CardTitle>
-              <CardDescription>Enter your company's financial information with flexible calculation modes (2025 Tax Act)</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <Alert>
-                <AlertDescription>
-                  <strong>Small Business Exemption:</strong> If your revenue is below ₦50-100M AND total assets are below ₦250M, 
-                  you qualify for exemption from CIT, CGT, and Development Levy under the 2025 reforms.
-                </AlertDescription>
-              </Alert>
-              
-              <EarningsInput
-                label="Total Revenue"
-                value={totalRevenue}
-                onChange={setTotalRevenue}
-                id="totalRevenue"
-                helpText="Total business revenue. Choose annual, monthly, or daily calculation mode."
-              />
-              
-              <Separator />
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="totalAssets">Total Assets (₦)</Label>
-                  <Input
-                    id="totalAssets"
-                    type="number"
-                    value={totalAssets}
-                    onChange={(e) => setTotalAssets(e.target.value)}
-                    placeholder="0.00"
-                  />
-                  <p className="text-xs text-muted-foreground mt-1">Required for small business exemption check</p>
-                </div>
-                <div>
-                  <Label htmlFor="costOfSales">Cost of Sales (₦)</Label>
-                  <Input
-                    id="costOfSales"
-                    type="number"
-                    value={costOfSales}
-                    onChange={(e) => setCostOfSales(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="operatingExpenses">Operating Expenses (₦)</Label>
-                  <Input
-                    id="operatingExpenses"
-                    type="number"
-                    value={operatingExpenses}
-                    onChange={(e) => setOperatingExpenses(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="debtInterest">Debt Interest (₦)</Label>
-                  <Input
-                    id="debtInterest"
-                    type="number"
-                    value={debtInterest}
-                    onChange={(e) => setDebtInterest(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="capitalSpending">Capital Spending (₦)</Label>
-                  <Input
-                    id="capitalSpending"
-                    type="number"
-                    value={capitalSpending}
-                    onChange={(e) => setCapitalSpending(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="assetSales">Asset Sales (₦)</Label>
-                  <Input
-                    id="assetSales"
-                    type="number"
-                    value={assetSales}
-                    onChange={(e) => setAssetSales(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="vatCollected">VAT Collected (₦)</Label>
-                  <Input
-                    id="vatCollected"
-                    type="number"
-                    value={vatCollected}
-                    onChange={(e) => setVatCollected(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="vatPaid">VAT Paid (₦)</Label>
-                  <Input
-                    id="vatPaid"
-                    type="number"
-                    value={vatPaid}
-                    onChange={(e) => setVatPaid(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-              </div>
-
-              {profile === 'corporation' && (
-                <>
-                  <Separator />
-                  <div className="space-y-4">
+          {/* Employee Fields */}
+          {profile === 'employee' && (
+            <>
+              <section className="space-y-4">
+                <div className="flex flex-col gap-4 pb-2 border-b border-gray-200 dark:border-gray-700">
+                  <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        id="isGlobalGroup"
-                        checked={isGlobalGroup}
-                        onChange={(e) => setIsGlobalGroup(e.target.checked)}
-                        className="w-4 h-4"
-                      />
-                      <Label htmlFor="isGlobalGroup">Part of multinational group (for 15% global minimum tax)</Label>
+                      <span className="material-symbols-outlined text-primary">account_balance_wallet</span>
+                      <h3 className="text-lg font-bold">Earnings</h3>
                     </div>
-                    {isGlobalGroup && (
-                      <div>
-                        <Label htmlFor="globalRevenue">Global Group Revenue (₦)</Label>
-                        <Input
-                          id="globalRevenue"
-                          type="number"
-                          value={globalRevenue}
-                          onChange={(e) => setGlobalRevenue(e.target.value)}
-                          placeholder="0.00"
-                        />
-                        <p className="text-xs text-muted-foreground mt-1">
-                          If effective tax rate is below 15%, a top-up tax will apply
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </>
-              )}
-            </CardContent>
-          </Card>
-        )}
 
-        {/* WHT Section */}
-        <Card className="mb-6">
-          <CardHeader>
-            <CardTitle>Withholding Tax (Optional)</CardTitle>
-            <CardDescription>Add payments subject to withholding tax</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {whtEntries.map((entry, index) => (
-              <div key={index} className="flex gap-4 items-end">
-                <div className="flex-1">
-                  <Label>Payment Type</Label>
-                  <Select
-                    value={entry.paymentType}
-                    onValueChange={(value) => updateWHTEntry(index, 'paymentType', value)}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select payment type" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {WHT_PAYMENT_TYPES.map((type) => (
-                        <SelectItem key={type.value} value={type.value}>
-                          {type.label} ({type.rate}%)
-                        </SelectItem>
+                    {/* Frequency Toggle */}
+                    <div className="flex bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+                      {(['Annual', 'Monthly', 'Daily'] as const).map((freq) => (
+                        <button
+                          key={freq}
+                          onClick={() => setIncomeFrequency(freq)}
+                          className={`px-3 py-1 text-xs font-medium rounded-md transition-all ${incomeFrequency === freq
+                            ? 'bg-white dark:bg-slate-700 text-primary shadow-sm'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                            }`}
+                        >
+                          {freq}
+                        </button>
                       ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="flex-1">
-                  <Label>Amount (₦)</Label>
-                  <Input
-                    type="number"
-                    value={entry.amount || ''}
-                    onChange={(e) => updateWHTEntry(index, 'amount', Number.parseFloat(e.target.value) || 0)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <Button
-                  variant="destructive"
-                  size="icon"
-                  onClick={() => removeWHTEntry(index)}
-                >
-                  <Trash2 className="w-4 h-4" />
-                </Button>
-              </div>
-            ))}
-            <Button variant="outline" onClick={addWHTEntry}>
-              <Plus className="w-4 h-4 mr-2" />
-              Add WHT Entry
-            </Button>
-          </CardContent>
-        </Card>
+                    </div>
+                  </div>
 
-        {/* CGT Section */}
-        <Card className="mb-6">
-          <CardHeader>
-            <CardTitle>Capital Gains Tax (Optional)</CardTitle>
-            <CardDescription>Include if you sold assets during the year</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                id="includeCGT"
-                checked={includeCGT}
-                onChange={(e) => setIncludeCGT(e.target.checked)}
-                className="w-4 h-4"
-              />
-              <Label htmlFor="includeCGT">Include Capital Gains Tax calculation</Label>
-            </div>
-            {includeCGT && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-                <div>
-                  <Label htmlFor="assetPurchasePrice">Purchase Price (₦)</Label>
-                  <Input
-                    id="assetPurchasePrice"
-                    type="number"
-                    value={assetPurchasePrice}
-                    onChange={(e) => setAssetPurchasePrice(e.target.value)}
-                    placeholder="0.00"
-                  />
+                  {/* Days Worked Input */}
+                  {incomeFrequency === 'Daily' && (
+                    <div className="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-700">
+                      <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">
+                        Days Worked per Month
+                      </label>
+                      <Input
+                        type="number"
+                        value={workDays}
+                        onChange={(e) => setWorkDays(e.target.value)}
+                        className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 h-10"
+                        placeholder="20"
+                      />
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                        Default: 20 days (5 days/week × 4 weeks)
+                      </p>
+                    </div>
+                  )}
                 </div>
-                <div>
-                  <Label htmlFor="assetSalePrice">Sale Price (₦)</Label>
-                  <Input
-                    id="assetSalePrice"
-                    type="number"
-                    value={assetSalePrice}
-                    onChange={(e) => setAssetSalePrice(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="improvementCosts">Improvement Costs (₦)</Label>
-                  <Input
-                    id="improvementCosts"
-                    type="number"
-                    value={improvementCosts}
-                    onChange={(e) => setImprovementCosts(e.target.value)}
-                    placeholder="0.00"
-                  />
-                </div>
-              </div>
-            )}
-          </CardContent>
-        </Card>
 
-        {/* Calculate Button */}
-        <div className="flex justify-center gap-4">
-          <Button variant="outline" onClick={() => navigate('/')}>
-            Cancel
-          </Button>
-          <Button size="lg" onClick={handleCalculate} className="px-8">
-            Calculate Tax
-          </Button>
+                <MobileMoneyInput
+                  label={`${incomeFrequency} Gross Salary`}
+                  value={annualSalary}
+                  onChange={(e) => setAnnualSalary(e.target.value)}
+                />
+
+                <MobileMoneyInput
+                  label="Total Allowances"
+                  value={allowances}
+                  onChange={(e) => setAllowances(e.target.value)}
+                  helpText="Includes Transport, Housing, and Meal allowances."
+                />
+
+                <MobileMoneyInput
+                  label="Bonuses & Commissions"
+                  value={bonuses}
+                  onChange={(e) => setBonuses(e.target.value)}
+                />
+              </section>
+
+              <section className="space-y-4">
+                <div className="flex items-center gap-2 pb-2 border-b border-gray-200 dark:border-gray-700 pt-4">
+                  <span className="material-symbols-outlined text-primary">trending_down</span>
+                  <h3 className="text-lg font-bold">Deductions & Expenses</h3>
+                </div>
+
+                <MobileMoneyInput
+                  label="Pension Contribution"
+                  value={pensionContributions}
+                  onChange={(e) => setPensionContributions(e.target.value)}
+                  helpText="Typically 8% of Basic + Housing + Transport."
+                />
+
+                <MobileMoneyInput
+                  label="NHF (National Housing Fund)"
+                  value={nhf}
+                  onChange={(e) => setNhf(e.target.value)}
+                  helpText="Max 2.5% of basic salary."
+                />
+
+                <MobileMoneyInput
+                  label="NHIS (Health Insurance)"
+                  value={nhis}
+                  onChange={(e) => setNhis(e.target.value)}
+                />
+              </section>
+            </>
+          )}
+
+          {/* Self-Employed Fields (Reusing layout structure) */}
+          {profile === 'self-employed' && (
+            <>
+              <section className="space-y-4">
+                <div className="flex flex-col gap-4 pb-2 border-b border-gray-200 dark:border-gray-700">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="material-symbols-outlined text-primary">account_balance_wallet</span>
+                      <h3 className="text-lg font-bold">Business Income</h3>
+                    </div>
+
+                    {/* Frequency Toggle */}
+                    <div className="flex bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+                      {(['Annual', 'Monthly', 'Daily'] as const).map((freq) => (
+                        <button
+                          key={freq}
+                          onClick={() => setIncomeFrequency(freq)}
+                          className={`px-3 py-1 text-xs font-medium rounded-md transition-all ${incomeFrequency === freq
+                            ? 'bg-white dark:bg-slate-700 text-primary shadow-sm'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                            }`}
+                        >
+                          {freq}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Days Worked Input */}
+                  {incomeFrequency === 'Daily' && (
+                    <div className="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-700">
+                      <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">
+                        Days Worked per Month
+                      </label>
+                      <Input
+                        type="number"
+                        value={workDays}
+                        onChange={(e) => setWorkDays(e.target.value)}
+                        className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 h-10"
+                        placeholder="20"
+                      />
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                        Default: 20 days (5 days/week × 4 weeks)
+                      </p>
+                    </div>
+                  )}
+                </div>
+                <MobileMoneyInput
+                  label={`${incomeFrequency} Gross Revenue`}
+                  value={grossRevenue}
+                  onChange={(e) => setGrossRevenue(e.target.value)}
+                  helpText="Total income before expenses."
+                />
+              </section>
+
+              <section className="space-y-4">
+                <div className="flex items-center gap-2 pb-2 border-b border-gray-200 dark:border-gray-700 pt-4">
+                  <span className="material-symbols-outlined text-primary">trending_down</span>
+                  <h3 className="text-lg font-bold">Expenses & Deductions</h3>
+                </div>
+
+                <MobileMoneyInput
+                  label="Business Expenses"
+                  value={businessExpenses}
+                  onChange={(e) => setBusinessExpenses(e.target.value)}
+                />
+                <MobileMoneyInput
+                  label="Pension Contribution"
+                  value={pensionContributions}
+                  onChange={(e) => setPensionContributions(e.target.value)}
+                />
+                <MobileMoneyInput
+                  label="NHF"
+                  value={nhf}
+                  onChange={(e) => setNhf(e.target.value)}
+                />
+                <MobileMoneyInput
+                  label="NHIS"
+                  value={nhis}
+                  onChange={(e) => setNhis(e.target.value)}
+                />
+              </section>
+            </>
+          )}
+
+          {/* Business/Corporation Fields */}
+          {(profile === 'small-business' || profile === 'corporation') && (
+            <>
+              <section className="space-y-4">
+                <div className="flex flex-col gap-4 pb-2 border-b border-gray-200 dark:border-gray-700">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="material-symbols-outlined text-primary">storefront</span>
+                      <h3 className="text-lg font-bold">Business Financials</h3>
+                    </div>
+
+                    {/* Frequency Toggle */}
+                    <div className="flex bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+                      {(['Annual', 'Monthly', 'Daily'] as const).map((freq) => (
+                        <button
+                          key={freq}
+                          onClick={() => setIncomeFrequency(freq)}
+                          className={`px-3 py-1 text-xs font-medium rounded-md transition-all ${incomeFrequency === freq
+                            ? 'bg-white dark:bg-slate-700 text-primary shadow-sm'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                            }`}
+                        >
+                          {freq}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Days Worked Input */}
+                  {incomeFrequency === 'Daily' && (
+                    <div className="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-lg border border-slate-100 dark:border-slate-700">
+                      <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">
+                        Business Days per Month
+                      </label>
+                      <Input
+                        type="number"
+                        value={workDays}
+                        onChange={(e) => setWorkDays(e.target.value)}
+                        className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 h-10"
+                        placeholder="22"
+                      />
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+                        Default: 22 days (standard business month)
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <MobileMoneyInput
+                  label={`${incomeFrequency} Total Revenue`}
+                  value={totalRevenue}
+                  onChange={(e) => setTotalRevenue(e.target.value)}
+                />
+                <MobileMoneyInput
+                  label={`${incomeFrequency} Cost of Sales`}
+                  value={costOfSales}
+                  onChange={(e) => setCostOfSales(e.target.value)}
+                />
+                <MobileMoneyInput
+                  label={`${incomeFrequency} Operating Expenses`}
+                  value={operatingExpenses}
+                  onChange={(e) => setOperatingExpenses(e.target.value)}
+                />
+                <MobileMoneyInput
+                  label="Total Assets"
+                  value={totalAssets}
+                  onChange={(e) => setTotalAssets(e.target.value)}
+                  helpText="Required for small business exemption check."
+                />
+              </section>
+
+              <section className="space-y-4">
+                <div className="flex items-center gap-2 pb-2 border-b border-gray-200 dark:border-gray-700 pt-4">
+                  <span className="material-symbols-outlined text-primary">payments</span>
+                  <h3 className="text-lg font-bold">Other Financials</h3>
+                </div>
+                <MobileMoneyInput
+                  label="Capital Spending"
+                  value={capitalSpending}
+                  onChange={(e) => setCapitalSpending(e.target.value)}
+                  helpText="One-time capital expenditures (not annualized)."
+                />
+                <MobileMoneyInput
+                  label="Asset Sales"
+                  value={assetSales}
+                  onChange={(e) => setAssetSales(e.target.value)}
+                  helpText="Proceeds from asset sales (not annualized)."
+                />
+                <MobileMoneyInput
+                  label={`${incomeFrequency} VAT Collected`}
+                  value={vatCollected}
+                  onChange={(e) => setVatCollected(e.target.value)}
+                />
+                <MobileMoneyInput
+                  label={`${incomeFrequency} VAT Paid`}
+                  value={vatPaid}
+                  onChange={(e) => setVatPaid(e.target.value)}
+                />
+              </section>
+            </>
+          )}
+
+        </form>
+      </main>
+
+      {/* Fixed Bottom Action: Calculate */}
+      <div className="fixed bottom-[85px] left-0 right-0 p-4 z-20 pointer-events-none">
+        <div className="max-w-lg mx-auto">
+          <button
+            onClick={handleCalculate}
+            className="w-full pointer-events-auto flex items-center justify-center gap-2 bg-primary hover:bg-[#006e42] text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:shadow-primary/25 active:scale-[0.98] transition-all text-base"
+          >
+            <span>Calculate Tax Liability</span>
+            <span className="material-symbols-outlined text-xl">calculate</span>
+          </button>
         </div>
       </div>
+
+      {/* Bottom Navigation */}
+      <nav className="fixed bottom-0 left-0 right-0 bg-white dark:bg-background-dark border-t border-slate-200 dark:border-border pb-safe pt-2 px-2 flex justify-between items-center z-20">
+        <button className="flex flex-col items-center gap-1 p-2 min-w-[60px] text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors" onClick={() => navigate('/home')}>
+          <span className="material-symbols-outlined text-[24px]">home</span>
+          <span className="text-[10px] font-medium">Home</span>
+        </button>
+        <button className="flex flex-col items-center gap-1 p-2 min-w-[60px] text-primary transition-colors" onClick={() => { }}>
+          <span className="material-symbols-outlined text-[24px] fill-1">calculate</span>
+          <span className="text-[10px] font-bold">Tax</span>
+        </button>
+        <button className="flex flex-col items-center gap-1 p-2 min-w-[60px] text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors" onClick={() => navigate('/history')}>
+          <span className="material-symbols-outlined text-[24px]">history</span>
+          <span className="text-[10px] font-medium">History</span>
+        </button>
+        <button className="flex flex-col items-center gap-1 p-2 min-w-[60px] text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors" onClick={() => navigate('/reminders')}>
+          <span className="material-symbols-outlined text-[24px]">notifications</span>
+          <span className="text-[10px] font-medium">Reminders</span>
+        </button>
+        <button className="flex flex-col items-center gap-1 p-2 min-w-[60px] text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-primary transition-colors" onClick={() => navigate('/education')}>
+          <span className="material-symbols-outlined text-[24px]">school</span>
+          <span className="text-[10px] font-medium">Resources</span>
+        </button>
+      </nav>
+
     </div>
   );
 }

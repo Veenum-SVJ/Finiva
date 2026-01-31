@@ -22,6 +22,10 @@ export default {
                 '2xl': '1400px'
             }
         },
+        fontFamily: {
+            display: ['Public Sans', 'Noto Sans', 'sans-serif'],
+            sans: ['Public Sans', 'Noto Sans', 'sans-serif'],
+        },
         extend: {
             colors: {
                 border: 'hsl(var(--border))',
@@ -150,21 +154,21 @@ export default {
         tailwindAnimate,
         containerQuery,
         intersect,
-        function ({addUtilities}) {
+        function ({ addUtilities }) {
             addUtilities(
                 {
-                    '.border-t-solid': {'border-top-style': 'solid'},
-                    '.border-r-solid': {'border-right-style': 'solid'},
-                    '.border-b-solid': {'border-bottom-style': 'solid'},
-                    '.border-l-solid': {'border-left-style': 'solid'},
-                    '.border-t-dashed': {'border-top-style': 'dashed'},
-                    '.border-r-dashed': {'border-right-style': 'dashed'},
-                    '.border-b-dashed': {'border-bottom-style': 'dashed'},
-                    '.border-l-dashed': {'border-left-style': 'dashed'},
-                    '.border-t-dotted': {'border-top-style': 'dotted'},
-                    '.border-r-dotted': {'border-right-style': 'dotted'},
-                    '.border-b-dotted': {'border-bottom-style': 'dotted'},
-                    '.border-l-dotted': {'border-left-style': 'dotted'},
+                    '.border-t-solid': { 'border-top-style': 'solid' },
+                    '.border-r-solid': { 'border-right-style': 'solid' },
+                    '.border-b-solid': { 'border-bottom-style': 'solid' },
+                    '.border-l-solid': { 'border-left-style': 'solid' },
+                    '.border-t-dashed': { 'border-top-style': 'dashed' },
+                    '.border-r-dashed': { 'border-right-style': 'dashed' },
+                    '.border-b-dashed': { 'border-bottom-style': 'dashed' },
+                    '.border-l-dashed': { 'border-left-style': 'dashed' },
+                    '.border-t-dotted': { 'border-top-style': 'dotted' },
+                    '.border-r-dotted': { 'border-right-style': 'dotted' },
+                    '.border-b-dotted': { 'border-bottom-style': 'dotted' },
+                    '.border-l-dotted': { 'border-left-style': 'dotted' },
                 },
                 ['responsive']
             );

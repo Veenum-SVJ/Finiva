@@ -1,7 +1,7 @@
 import SplashScreen from './pages/SplashScreen';
 import OnboardingFlow from './pages/OnboardingFlow';
-import HomeScreen from './pages/HomeScreen';
 import HomePage from './pages/HomePage';
+import StatePage from './pages/StatePage';
 import CalculatorPage from './pages/CalculatorPage';
 import ResultsPage from './pages/ResultsPage';
 import HistoryPage from './pages/HistoryPage';
@@ -33,13 +33,13 @@ const routes: RouteConfig[] = [
   {
     name: 'Home',
     path: '/home',
-    element: <HomeScreen />,
+    element: <HomePage />,
     visible: false,
   },
   {
-    name: 'Start',
-    path: '/start',
-    element: <HomePage />,
+    name: 'State Selection',
+    path: '/state',
+    element: <StatePage />,
     visible: false,
   },
   {
@@ -54,6 +54,7 @@ const routes: RouteConfig[] = [
     element: <ResultsPage />,
     visible: false,
   },
+
   {
     name: 'History',
     path: '/history',

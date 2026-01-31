@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Filing Date Reminders</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#008751","primary-dark": "#00643b",
+                        "background-light": "#f6f9f7",
+                        "background-dark": "#0a1f14",
+                        "card-dark": "#122a1d",
+                        "card-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<header class="sticky top-0 z-50 flex items-center justify-between bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm p-4 pb-2">
+<h2 class="text-gray-900 dark:text-white text-xl font-bold leading-tight tracking-[-0.015em] flex-1">Tax Reminders</h2>
+<div class="flex items-center justify-end gap-3">
+<button class="flex items-center justify-center rounded-full w-10 h-10 bg-transparent hover:bg-black/5 dark:hover:bg-white/10 text-gray-900 dark:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<div class="w-full overflow-x-auto no-scrollbar px-4 py-2">
+<div class="flex gap-3 min-w-max">
+<button class="flex h-9 items-center justify-center px-5 rounded-full bg-primary text-white font-medium text-sm shadow-sm transition-transform active:scale-95">
+                    All
+                </button>
+<button class="flex h-9 items-center justify-center px-5 rounded-full bg-white dark:bg-[#1a3826] text-gray-700 dark:text-white font-medium text-sm border border-gray-200 dark:border-transparent transition-transform active:scale-95">
+                    Business
+                </button>
+<button class="flex h-9 items-center justify-center px-5 rounded-full bg-white dark:bg-[#1a3826] text-gray-700 dark:text-white font-medium text-sm border border-gray-200 dark:border-transparent transition-transform active:scale-95">
+                    Individual
+                </button>
+<button class="flex h-9 items-center justify-center px-5 rounded-full bg-white dark:bg-[#1a3826] text-gray-700 dark:text-white font-medium text-sm border border-gray-200 dark:border-transparent transition-transform active:scale-95">
+                    History
+                </button>
+</div>
+</div>
+<section class="mt-4">
+<div class="flex items-center justify-between px-4 pb-3 pt-2">
+<h2 class="text-gray-900 dark:text-white text-[22px] font-bold leading-tight">Next Deadline</h2>
+<span class="text-xs font-bold text-red-600 bg-red-100 dark:bg-red-500/20 dark:text-red-400 px-2 py-1 rounded">URGENT</span>
+</div>
+<div class="px-4 @container">
+<div class="flex flex-col rounded-xl shadow-sm bg-white dark:bg-card-dark border border-gray-100 dark:border-gray-800 overflow-hidden">
+<div class="relative w-full h-32 bg-cover bg-center" data-alt="Abstract green chart showing growth and deadlines" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByIzsmbo9C3LpcKNdzpIjOJ3gj-v-heCGWTZBO4kbHBjygCyixyI_YO7E57Zm9zG-FC6JspjPGHKavTSKvREOyS-_-ehgVgItsvtgtP0JdPKPDhSi64lUTxpus0rGL_H8ojuHINQnVp2iWLKUwp4ZannUYFBMFBjQa5Hje5pqFjTnUjE_5_Mepo7xeKYfqVBL54Dwv-AL7nqO-cmQAgZIWqpHFMyfFQGELt_Lrv7CBaVtUxSfjJ65noc4y4vXs5GedvOMz49jry7v-");'>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute inset-0 bg-primary/20 mix-blend-overlay"></div>
+<div class="absolute bottom-3 left-4 text-white">
+<p class="text-sm font-medium opacity-90">Federal Inland Revenue Service</p>
+<h3 class="text-xl font-bold">Company Income Tax (CIT)</h3>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-primary dark:text-green-400 font-bold">
+<span class="material-symbols-outlined text-[20px]">calendar_clock</span>
+<span>Due in 3 days</span>
+</div>
+<p class="text-gray-600 dark:text-[#a5c0b0] text-sm leading-relaxed max-w-[90%]">
+                                    Annual CIT filing for the preceding fiscal year. Late filing attracts a penalty of ₦25,000 for the first month.
+                                </p>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-2 border-t border-gray-100 dark:border-gray-800">
+<button class="flex-1 flex items-center justify-center gap-2 h-10 px-4 bg-primary hover:bg-primary-dark text-white text-sm font-bold rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit_document</span>
+                                Prepare Filing
+                            </button>
+<button class="flex items-center justify-center w-10 h-10 rounded-lg bg-gray-100 dark:bg-[#1a3826] text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-[20px]">calendar_add_on</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="mt-8">
+<h2 class="text-gray-900 dark:text-white text-[22px] font-bold leading-tight px-4 pb-4">Upcoming</h2>
+<div class="flex flex-col gap-3 px-4">
+<div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-gray-800 transition-all active:scale-[0.99]">
+<div class="flex flex-col items-center justify-center shrink-0 w-14 h-14 rounded-lg bg-green-50 dark:bg-green-500/10 text-primary dark:text-green-400 border border-green-100 dark:border-green-500/20">
+<span class="text-[10px] font-bold uppercase tracking-wider">Jun</span>
+<span class="text-xl font-bold leading-none">21</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-gray-900 dark:text-white font-bold text-base truncate">Value Added Tax (VAT)</h4>
+<span class="text-[10px] font-bold text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-500/10 px-2 py-0.5 rounded-full whitespace-nowrap ml-2">5 days left</span>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-sm truncate">Monthly Return · FIRS</p>
+</div>
+<button class="text-gray-400 hover:text-primary dark:hover:text-green-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-gray-800 transition-all active:scale-[0.99]">
+<div class="flex flex-col items-center justify-center shrink-0 w-14 h-14 rounded-lg bg-gray-50 dark:bg-[#1a3826] text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-700">
+<span class="text-[10px] font-bold uppercase tracking-wider">Jul</span>
+<span class="text-xl font-bold leading-none">10</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-gray-900 dark:text-white font-bold text-base truncate">PAYE Remittance</h4>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-sm truncate">Employee Tax · State IRS</p>
+</div>
+<button class="text-gray-400 hover:text-primary dark:hover:text-green-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-gray-800 transition-all active:scale-[0.99]">
+<div class="flex flex-col items-center justify-center shrink-0 w-14 h-14 rounded-lg bg-gray-50 dark:bg-[#1a3826] text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-700">
+<span class="text-[10px] font-bold uppercase tracking-wider">Jul</span>
+<span class="text-xl font-bold leading-none">21</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-gray-900 dark:text-white font-bold text-base truncate">Withholding Tax (WHT)</h4>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-sm truncate">Transactions · FIRS</p>
+</div>
+<button class="text-gray-400 hover:text-primary dark:hover:text-green-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-gray-800 transition-all active:scale-[0.99]">
+<div class="flex flex-col items-center justify-center shrink-0 w-14 h-14 rounded-lg bg-gray-50 dark:bg-[#1a3826] text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-700">
+<span class="text-[10px] font-bold uppercase tracking-wider">Aug</span>
+<span class="text-xl font-bold leading-none">30</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-gray-900 dark:text-white font-bold text-base truncate">Tertiary Education Tax</h4>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-sm truncate">Annual Filing · FIRS</p>
+</div>
+<button class="text-gray-400 hover:text-primary dark:hover:text-green-400">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<nav class="fixed bottom-0 left-0 w-full bg-white dark:bg-[#0d2218] border-t border-gray-200 dark:border-gray-800 px-6 py-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-gray-400 hover:text-primary dark:hover:text-green-400 transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400 hover:text-primary dark:hover:text-green-400 transition-colors">
+<span class="material-symbols-outlined">calculate</span>
+<span class="text-[10px] font-medium">Calc</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary dark:text-green-400 transition-colors">
+<span class="material-symbols-outlined fill-current">event_note</span>
+<span class="text-[10px] font-medium">Reminders</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400 hover:text-primary dark:hover:text-green-400 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</nav>
+</div>
+
+</body></html>

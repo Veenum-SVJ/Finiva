@@ -1,0 +1,160 @@
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Income &amp; Expense Entry</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#008751", // Nigeria Green
+                        "background-light": "#f8fafc", // Very light white/slate
+                        "background-dark": "#0f172a", // Slate 900
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .material-symbols-outlined.fill-1 {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#0f172a] dark:text-white font-display overflow-x-hidden antialiased selection:bg-primary/30">
+<div class="relative flex flex-col h-screen max-w-md mx-auto w-full bg-background-light dark:bg-background-dark shadow-2xl overflow-hidden">
+<header class="flex items-center justify-between p-4 bg-background-light dark:bg-background-dark z-10 shrink-0">
+<button aria-label="Go back" class="flex items-center justify-center size-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-[#0f172a] dark:text-white">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Income &amp; Expense Entry</h1>
+</header>
+<div class="px-4 pb-2 shrink-0">
+<div class="flex justify-between items-center mb-2">
+<p class="text-sm font-medium text-[#64748b] dark:text-[#94a3b8]">Step 1 of 4</p>
+<span class="text-xs font-bold text-primary">25%</span>
+</div>
+<div class="h-1.5 w-full bg-[#e2e8f0] dark:bg-[#334155] rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 25%"></div>
+</div>
+</div>
+<main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-48">
+<div class="mb-6">
+<h2 class="text-2xl font-bold tracking-tight mb-2">Annual Figures</h2>
+<p class="text-[#64748b] dark:text-[#94a3b8] text-base leading-relaxed">
+                    Enter your annual earnings and deductions to estimate your Personal Income Tax (PIT).
+                </p>
+</div>
+<form class="flex flex-col gap-5">
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-[#0f172a] dark:text-white" for="gross-revenue">
+                        Gross Revenue (Annual)
+                    </label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#64748b] dark:text-[#94a3b8] font-medium pointer-events-none">₦</span>
+<input class="w-full h-14 pl-10 pr-4 bg-white dark:bg-[#1e293b] border border-[#e2e8f0] dark:border-[#334155] rounded-lg text-base text-[#0f172a] dark:text-white placeholder-[#94a3b8] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all" id="gross-revenue" inputmode="numeric" placeholder="5,000,000" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-[#0f172a] dark:text-white" for="expenses">
+                        Direct Business Expenses
+                    </label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#64748b] dark:text-[#94a3b8] font-medium pointer-events-none">₦</span>
+<input class="w-full h-14 pl-10 pr-4 bg-white dark:bg-[#1e293b] border border-[#e2e8f0] dark:border-[#334155] rounded-lg text-base text-[#0f172a] dark:text-white placeholder-[#94a3b8] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all" id="expenses" inputmode="numeric" placeholder="0.00" type="text"/>
+</div>
+<p class="text-xs text-[#64748b] dark:text-[#94a3b8] pl-1">Costs directly related to generating your income.</p>
+</div>
+<hr class="border-[#e2e8f0] dark:border-[#334155] my-2"/>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-[#0f172a] dark:text-white" for="rent">
+                        Life Assurance / Rent
+                    </label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#64748b] dark:text-[#94a3b8] font-medium pointer-events-none">₦</span>
+<input class="w-full h-14 pl-10 pr-4 bg-white dark:bg-[#1e293b] border border-[#e2e8f0] dark:border-[#334155] rounded-lg text-base text-[#0f172a] dark:text-white placeholder-[#94a3b8] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all" id="rent" inputmode="numeric" placeholder="0.00" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-baseline">
+<label class="text-sm font-medium text-[#0f172a] dark:text-white" for="nhf">NHF Contribution</label>
+<button class="text-xs text-primary font-medium hover:underline" type="button">Why is this needed?</button>
+</div>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#64748b] dark:text-[#94a3b8] font-medium pointer-events-none">₦</span>
+<input class="w-full h-14 pl-10 pr-4 bg-white dark:bg-[#1e293b] border border-[#e2e8f0] dark:border-[#334155] rounded-lg text-base text-[#0f172a] dark:text-white placeholder-[#94a3b8] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all" id="nhf" inputmode="numeric" placeholder="0.00" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-[#0f172a] dark:text-white" for="nhis">
+                        NHIS Contribution
+                    </label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#64748b] dark:text-[#94a3b8] font-medium pointer-events-none">₦</span>
+<input class="w-full h-14 pl-10 pr-4 bg-white dark:bg-[#1e293b] border border-[#e2e8f0] dark:border-[#334155] rounded-lg text-base text-[#0f172a] dark:text-white placeholder-[#94a3b8] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all" id="nhis" inputmode="numeric" placeholder="0.00" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-baseline">
+<label class="text-sm font-medium text-[#0f172a] dark:text-white" for="pension">Pension Contribution</label>
+<button class="text-xs text-primary font-medium hover:underline" type="button">Why is this needed?</button>
+</div>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#64748b] dark:text-[#94a3b8] font-medium pointer-events-none">₦</span>
+<input class="w-full h-14 pl-10 pr-4 bg-white dark:bg-[#1e293b] border border-[#e2e8f0] dark:border-[#334155] rounded-lg text-base text-[#0f172a] dark:text-white placeholder-[#94a3b8] focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all" id="pension" inputmode="numeric" placeholder="0.00" type="text"/>
+</div>
+</div>
+</form>
+</main>
+<div class="absolute bottom-[80px] w-full p-4 bg-background-light/90 dark:bg-[#0f172a]/90 backdrop-blur-md border-t border-[#e2e8f0] dark:border-[#334155] z-20">
+<button class="w-full h-14 rounded-lg bg-primary hover:bg-primary/90 text-white font-bold text-base shadow-lg shadow-primary/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                Calculate Tax
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+<nav class="absolute bottom-0 w-full h-20 bg-white dark:bg-[#0f172a] border-t border-[#e2e8f0] dark:border-[#334155] z-30 grid grid-cols-4 px-2 pb-1">
+<button class="flex flex-col items-center justify-center gap-1 h-full text-[#64748b] dark:text-[#94a3b8] hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-[26px] group-hover:scale-110 transition-transform">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 h-full text-primary transition-colors">
+<span class="material-symbols-outlined text-[26px] fill-1">calculate</span>
+<span class="text-[10px] font-bold">Calculator</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 h-full text-[#64748b] dark:text-[#94a3b8] hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-[26px] group-hover:scale-110 transition-transform">notifications</span>
+<span class="text-[10px] font-medium">Reminders</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 h-full text-[#64748b] dark:text-[#94a3b8] hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-[26px] group-hover:scale-110 transition-transform">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</nav>
+</div>
+
+</body></html>
